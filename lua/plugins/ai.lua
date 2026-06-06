@@ -7,7 +7,12 @@ return {
 			"copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
 		},
 		config = function()
+			-- 系统 /usr/bin/node 是 v18，但 copilot 要求 node>=22。
+			-- 显式指向 nvm 安装的最高版本 node，避免依赖启动时的 PATH。
+			local nodes = vim.fn.glob(vim.fn.expand("~") .. "/.nvm/versions/node/*/bin/node", false, true)
+			local node_cmd = #nodes > 0 and nodes[#nodes] or "node"
 			require("copilot").setup({
+				copilot_node_command = node_cmd,
 				suggestion = {
 					enabled = true,
 					auto_trigger = true,

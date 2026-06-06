@@ -36,10 +36,24 @@ return {
     },
 
     {
+        "catppuccin/nvim",
+        name = "catppuccin",
+        lazy = false,
+        priority = 1000, -- load before other start plugins
+        config = function()
+            require("catppuccin").setup({
+                flavour = "mocha",
+                transparent_background = false, -- 背景不透明
+            })
+            vim.opt.background = "dark"
+            vim.cmd.colorscheme("catppuccin-mocha")
+        end,
+    },
+
+    {
         "neanias/everforest-nvim",
         version = false,
-        lazy = false,
-		enable = true,
+        enabled = false,
         priority = 1000, -- make sure to load this before all the other start plugins
         -- Optional; default configuration will be used if setup isn't called.
         config = function()
