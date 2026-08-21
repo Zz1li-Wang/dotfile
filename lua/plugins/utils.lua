@@ -10,8 +10,9 @@ return {
 	{
 		"saghen/blink.pairs",
 		version = "*",
+		build = function() require("blink.pairs").download():pwait(60000) end,
 		event = { "BufReadPost", "BufNewFile", "InsertEnter" },
-		dependencies = { "saghen/blink.download" },
+		dependencies = { "saghen/blink.lib" },
 		---@module 'blink.pairs'
 		---@type blink.pairs.Config
 		opts = {

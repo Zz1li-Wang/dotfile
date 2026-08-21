@@ -6,6 +6,9 @@ return {
 		lazy = false,
 		build = ':TSUpdate',
 		config = function()
+			if not require('preflight').treesitter_ready() then
+				return
+			end
 			local ts = require('nvim-treesitter')
 			ts.install({
 				"bash",
@@ -40,7 +43,6 @@ return {
 				"sql",
 				"ssh_config",
 				"terraform",
-				"tmux",
 				"toml",
 				"tsx",
 				"typescript",
