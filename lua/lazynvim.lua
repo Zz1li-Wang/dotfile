@@ -25,5 +25,8 @@ require("lazy").setup(
 		-- checker = { enabled = true },
 		change_detection = { notify = false },
 		defaults = { lazy = true },
+		-- Copilot 带有体积较大的多平台运行时，网络较慢时默认的
+		-- 120 秒 Git 超时不足，首次安装会在 checkout 阶段反复重试。
+		git = { timeout = 600 },
 	}
 )

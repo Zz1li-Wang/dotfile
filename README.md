@@ -29,6 +29,9 @@ bash check_dependencies.sh
 首次同步可能需要几分钟，请不要中途退出。Lazy 会安装插件和原生组件，Mason 会安装
 配置中启用的语言服务器，Treesitter 会下载并编译 parsers。
 
+`copilot.lua` 包含体积较大的多平台运行时，首次 checkout 可能明显慢于其他插件；本
+配置已将 Lazy 的 Git 超时调整为 10 分钟，保持网络连接并等待同步完成即可。
+
 当 Treesitter 工具链不完整时，配置会跳过 parser 安装并显示一条包含解决方法的提示，
 不会尝试安装所有 parser 后连续输出重复错误。
 
