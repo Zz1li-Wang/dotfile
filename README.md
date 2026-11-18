@@ -18,6 +18,11 @@ bash install_dependencies_ubuntu.sh
 bash check_dependencies.sh
 ```
 
+在 macOS 中使用主仓库的 `bash install_macos.sh`，安装 Homebrew 版 Neovim、
+Tree-sitter CLI、StyLua 等依赖并接入 `~/.config/nvim`。Lua 格式化使用 StyLua；
+其他系统可在 `:Mason` 中安装 `stylua`。Web 格式化使用 `biome` 和 `prettier`。
+macOS 若已有 `/usr/bin/clangd`，C/C++ 直接使用该系统服务，Mason 不再重复安装 clangd。
+
 环境检查通过后打开 Neovim，执行：
 
 ```vim

@@ -25,6 +25,8 @@ require("lazy").setup(
 		-- checker = { enabled = true },
 		change_detection = { notify = false },
 		defaults = { lazy = true },
+		-- 当前插件均不依赖 LuaRocks，避免初始化未使用的独立 Lua 工具链。
+		rocks = { enabled = false },
 		-- Copilot 带有体积较大的多平台运行时，网络较慢时默认的
 		-- 120 秒 Git 超时不足，首次安装会在 checkout 阶段反复重试。
 		git = { timeout = 600 },

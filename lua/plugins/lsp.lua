@@ -59,6 +59,10 @@ return {
 				capabilities = capabilities,
 				on_attach = on_attach,
 			})
+			if vim.uv.os_uname().sysname == "Darwin" and vim.fn.executable("/usr/bin/clangd") == 1 then
+				vim.lsp.config("clangd", { cmd = { "/usr/bin/clangd" } })
+				vim.lsp.enable("clangd")
+			end
 		end,
 	},
 }

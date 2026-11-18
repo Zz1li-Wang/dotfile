@@ -54,7 +54,9 @@ function M.filter_lsp_servers(servers)
 
 	for _, server in ipairs(servers) do
 		local runtime = runtime_for_server[server]
-		if runtime and not executable(runtime) then
+		if server == "clangd" and vim.uv.os_uname().sysname == "Darwin" and executable("/usr/bin/clangd") then
+			-- macOS 已有 Command Line Tools 的 clangd，无需重复下载整套 LLVM 包。
+		elseif runtime and not executable(runtime) then
 			table.insert(skipped, server .. " (needs " .. runtime .. ")")
 		else
 			table.insert(result, server)
