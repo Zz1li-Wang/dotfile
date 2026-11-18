@@ -12,8 +12,9 @@ bash install_macos.sh
 exec /bin/zsh -l
 ```
 
-该入口安装 fzf、fd、bat、zoxide、ripgrep、JetBrainsMono Nerd Font 和 zsh 插件，
-接入 zsh 与 WezTerm；不会安装 Linux 桌面、修改 Git/SSH 或下载独立 Neovim 配置。
+该入口安装 fzf、fd、bat、zoxide、ripgrep、Neovim、Tree-sitter CLI、tmux、lazygit、delta、Yazi、StyLua、
+Go、JetBrainsMono Nerd Font 和 zsh 插件，接入 zsh、WezTerm、Neovim 与 tmux。
+Neovim 配置仍作为独立 Git 仓库管理，需要已配置 GitHub SSH 访问权限。
 Windows 的 WezTerm 仍进入 WSL，macOS 的 WezTerm 使用本机 zsh。
 
 首次运行将原 `~/.zshrc` 移到 `~/.zshrc.local` 并继续加载，保留 NVM、Android SDK、
@@ -32,6 +33,21 @@ Python 等本机设置。`.zshenv`、`.zprofile` 保持原样。改动前的文�
 
 WezTerm 会加载仓库的 Catppuccin Mocha 配色和 Nerd Font。其他终端需要手动选择
 `JetBrainsMono Nerd Font Mono` 字体。打开新终端后执行 `type ls fd bat` 可检查命令解析。
+
+首次安装后初始化编辑器和 tmux 插件（需要网络）：
+
+```sh
+nvim
+# 在 Neovim 中执行 :Lazy restore（使用锁定版本）、:TSUpdate、:checkhealth
+tmux
+# 按 Ctrl-g，松开后按 Shift-i 安装 tmux 插件
+```
+
+`~/.config/nvim` 指向 `~/dotfile/nvim`，`~/.config/tmux` 指向 `~/dotfile/tmux`。
+Mac 的 tmux 使用 `/bin/zsh -l` 和 `pbcopy`，插件在初始化阶段安装，日常启动不自动下载。
+`Ctrl-g` 是 tmux 前缀：随后按 `%` 左右分屏、`"` 上下分屏、`c` 新建窗口、`d` 暂离会话。
+`tmux attach` 返回已有会话；`ts` 选择项目并进入对应会话，Mac 默认搜索 `~/Developer`、
+`~/dev` 和 `~/dotfile`；`lg` 启动 lazygit，`ng` 启动 Neovim 的 Neogit。
 
 ## 在全新的 Ubuntu/WSL 中安装
 
@@ -159,7 +175,7 @@ ps -p $$ -o comm=
 tmux
 ```
 
-按 `prefix + I` 安装插件。默认操作是先按 `Ctrl-b`，松开后再按大写 `I`。
+按 `prefix + I` 安装插件。本配置先按 `Ctrl-g`，松开后再按大写 `I`。
 
 ## 配置 Windows WezTerm
 

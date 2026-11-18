@@ -15,11 +15,11 @@ path="${1:-}"
 path="${path%/}"
 [ -z "$path" ] && path="/"
 
-home="${HOME%/}"
-if [ -n "$home" ]; then
+home_dir="${HOME%/}"
+if [ -n "$home_dir" ]; then
     case "$path" in
-        "$home")   path="~" ;;
-        "$home"/*) path="~${path#"$home"}" ;;
+        "$home_dir")   path="~" ;;
+        "$home_dir"/*) path="~${path#"$home_dir"}" ;;
     esac
 fi
 
@@ -49,7 +49,7 @@ if [ "${#non_empty_idx[@]}" -le 1 ]; then
     exit 0
 fi
 
-last_idx="${non_empty_idx[-1]}"
+last_idx="${non_empty_idx[${#non_empty_idx[@]}-1]}"
 for i in "${non_empty_idx[@]}"; do
     if [ "$i" != "$last_idx" ]; then
         seg="${segments[$i]}"

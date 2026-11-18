@@ -51,7 +51,7 @@ elif [[ -d ${DEFAULT_PYTHON_ENV:-$HOME/.venvs/default-python}/bin ]]; then
   path=("${DEFAULT_PYTHON_ENV:-$HOME/.venvs/default-python}/bin" $path)
 fi
 
-if (( $+commands[fzf] )); then
+if [[ -t 0 && -t 1 ]] && (( $+commands[fzf] )); then
   source <(fzf --zsh)
   source "$DOTFILE_ZSH_DIR/fzf-theme.zsh"
 fi
@@ -77,6 +77,8 @@ alias glog='git log --oneline --decorate --graph'
 (( $+commands[bat] )) && alias fzfp='fzf --preview "bat --color=always --style=numbers -- {}"'
 (( $+commands[nvim] )) && alias vim='nvim'
 (( $+commands[lazygit] )) && alias lg='lazygit'
+(( $+commands[nvim] )) && alias ng='nvim +Neogit'
+(( $+commands[tmux-sessionizer] )) && alias ts='tmux-sessionizer'
 open_ex() { open "${1:-.}"; }
 
 source "$DOTFILE_ZSH_DIR/plugins/sudo.zsh"
@@ -97,7 +99,7 @@ fi
 typeset -g POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=off
 typeset -g GITSTATUS_AUTO_INSTALL=0
-if [[ -r $DOTFILE_PLUGIN_DIR/powerlevel10k/powerlevel10k.zsh-theme ]]; then
+if [[ -t 0 && -t 1 && -r $DOTFILE_PLUGIN_DIR/powerlevel10k/powerlevel10k.zsh-theme ]]; then
   source "$DOTFILE_PLUGIN_DIR/powerlevel10k/powerlevel10k.zsh-theme"
   source "$DOTFILE_ZSH_DIR/.p10k.zsh"
   typeset -g POWERLEVEL9K_INSTANT_PROMPT=off
