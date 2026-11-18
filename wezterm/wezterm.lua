@@ -5,13 +5,19 @@ if wezterm.config_builder then
     config = wezterm.config_builder()
 end
 
---- wsl_domains
-local wsl_domains = wezterm.default_wsl_domains()
-for _, domain in ipairs(wsl_domains) do
-    domain.default_prog = { "zsh", "-l" }
+-- 仅 Windows 进入 WSL；Mac 使用本机的登录 zsh。
+if wezterm.target_triple:find("windows") then
+    local wsl_domains = wezterm.default_wsl_domains()
+    for _, domain in ipairs(wsl_domains) do
+        domain.default_prog = { "zsh", "-l" }
+    end
+    config.default_domain = "WSL:Ubuntu"
+    config.wsl_domains = wsl_domains
+elseif wezterm.target_triple:find("apple") then
+    config.default_prog = { "/bin/zsh", "-l" }
+    config.send_composed_key_when_left_alt_is_pressed = false
+    config.send_composed_key_when_right_alt_is_pressed = false
 end
-config.default_domain = "WSL:Ubuntu"
-config.wsl_domains = wsl_domains
 --
 
 -- fps

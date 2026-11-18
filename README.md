@@ -1,6 +1,37 @@
 # Dotfiles
 
-个人使用的 Ubuntu/WSL 开发环境配置。所有 Git 仓库均通过 SSH 访问。
+个人使用的 macOS、Ubuntu/WSL 开发环境配置。个人仓库通过 SSH 访问，公开插件通过 HTTPS 下载。
+
+## 在 macOS 中安装终端配置
+
+系统默认 Shell 使用 `/bin/zsh`，先安装 [Homebrew](https://brew.sh)，再执行：
+
+```sh
+cd ~/dotfile
+bash install_macos.sh
+exec /bin/zsh -l
+```
+
+该入口安装 fzf、fd、bat、zoxide、ripgrep、JetBrainsMono Nerd Font 和 zsh 插件，
+接入 zsh 与 WezTerm；不会安装 Linux 桌面、修改 Git/SSH 或下载独立 Neovim 配置。
+Windows 的 WezTerm 仍进入 WSL，macOS 的 WezTerm 使用本机 zsh。
+
+首次运行将原 `~/.zshrc` 移到 `~/.zshrc.local` 并继续加载，保留 NVM、Android SDK、
+Python 等本机设置。`.zshenv`、`.zprofile` 保持原样。改动前的文件备份位于
+`~/.local/state/dotfile/backups/`。本机专属变量写入 `~/.zshrc.local`，不要写进仓库。
+插件只在安装时下载，终端启动时不自动克隆或更新。重复运行安装脚本会补齐缺失项，
+不更新已有插件。macOS 配置位于 `zsh/macos.zsh`，Linux/WSL 继续使用原入口。
+
+常用操作：
+
+- `Tab`：模糊补全（包含 SSH Host 别名）；方向键上/下：按当前输入搜索历史。
+- `Ctrl-R`：模糊搜索历史；`Ctrl-T`：选择文件；`Option-C`：选择目录。
+- `z 目录片段`：跳转常用目录；`fzfp`：带 bat 预览的文件搜索。
+- `ll` / `la`：macOS 彩色文件列表；`open_ex`：在 Finder 中打开目录。
+- `Cmd-C` / `Cmd-V`：WezTerm 复制/粘贴；Mac 的 Option 键作为 Alt 使用。
+
+WezTerm 会加载仓库的 Catppuccin Mocha 配色和 Nerd Font。其他终端需要手动选择
+`JetBrainsMono Nerd Font Mono` 字体。打开新终端后执行 `type ls fd bat` 可检查命令解析。
 
 ## 在全新的 Ubuntu/WSL 中安装
 
