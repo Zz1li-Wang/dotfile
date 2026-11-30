@@ -33,4 +33,4 @@ cd dotfile
 - [重构前基线](docs/baseline.md)
 - [实际验证状态](docs/validation.md)
 
-**当前重构分支尚未完成真实的首次部署验证。** 请阅读验证状态，不要仅依据代码存在就认为所有目标平台已通过验收。
+**当前 macOS Desktop 已通过实际部署与重复执行验证。** Ubuntu 与 WSL 的实际验证进度见 [验收记录](docs/validation.md)。

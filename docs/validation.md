@@ -1,32 +1,33 @@
 # 验证状态（2026-11-30）
 
-此文档记录实际执行结果，不以 CI 文件存在代替 CI 通过。
+本记录区分实际执行验证与尚未运行的 CI。权限恢复后已完成当前 macOS 的真实迁移。
 
 | 项目 | 状态 |
 |---|---|
 | Git 历史与原始配置备份 | 通过，两份完整 bundle 通过 git bundle verify |
 | 原 tmux 未提交修改 | 保留；新仓库也包含重绘修复 |
 | Neovim 历史合并 | 通过，重构前原提交是合并提交的祖先 |
-| Bash/Zsh/Lua 语法与清单 | 本机测试通过 |
-| 备份与旧软链接接管/恢复 | 临时 HOME 集成测试通过 |
-| Git 身份保留及 include 幂等 | 独立 modify 脚本测试通过（真实 Chezmoi 调用仍待验证） |
-| Git 插件锁定、重复恢复、回滚及中断重试 | 本地临时 Git 仓库集成测试通过；保留本地未提交修改 |
-| Neovim Development / Minimal | 隔离 XDG 路径、复用现有锁定插件的启动及基础功能测试通过 |
-| 插件实际 Git commit 与新锁一致 | 使用本机已有插件副本通过 |
-| Mason 18 个实际版本与清单、41 个已有 Parser | 使用本机已有数据副本通过 Mason 版本、可执行文件和 Parser 存在性检查 |
-| Treesitter Parser revision | **未通过**：c、cpp、elixir、gitcommit、markdown_inline、nginx、sql 与锁定插件定义不一致；需联网 sync 恢复 |
-| Neovim 启动耗时 | 0.070 / 0.044 / 0.036 秒（隔离数据已具备，非完整首次部署）；原 0.101 / 0.046 / 0.046 秒 |
-| Zsh 隔离 HOME 启动与本机覆盖 | 通过，0.850 / 0.315 / 0.304 秒；隔离冷缓存与原本机热缓存不可直接比较，正式迁移后需复测 |
-| fzf-lua 实际交互 | 未验证；当前沙箱禁止 RPC socket 创建 |
-| tmux 独立服务器加载 | 未验证；当前沙箱禁止创建 socket |
-| Chezmoi 渲染 / apply / 幂等性 / 全量 Doctor | 未验证；缺少 chezmoi，Homebrew 安装被文件系统权限拒绝，GitHub DNS 解析失败 |
-| 干净机器首次插件/语言依赖安装 | 未验证，需要网络；Docker API socket 也被当前沙箱拒绝访问 |
-| 当前 macOS 迁移到正式管理 | 尚未执行；原工作区和软链接保持正常 |
-| macOS CI / Ubuntu CI | 配置已添加，未实际运行 |
-| WSL 平台判断 | 模拟内核字符串和 WSL_DISTRO_NAME 检查通过，剪贴板、Windows WezTerm 仍未实测 |
-| WSL 真实环境 | 未验证 |
-| 版本回滚后的下载恢复 | 未验证 |
+| Bash/Zsh/Lua 语法与清单 | 通过 |
+| 备份、旧软链接接管、恢复及 Git 旧模块清理 | 临时 HOME 集成测试通过，当前 macOS 正式接管完成 |
+| Git 身份保留及 include 幂等 | 独立脚本与真实 Chezmoi 集成均通过 |
+| Git 插件锁定、重复恢复、回滚及中断重试 | 本地临时仓库测试通过；保留本地未提交修改 |
+| Neovim Development / Minimal | 严格隔离启动与功能测试通过 |
+| LSP、格式化器 | Lua LS 实际连接，Rust LSP 仅一个客户端；StyLua、Ruff、Biome、Prettier 格式化通过 |
+| 插件 Git commit、Mason 18 个版本、41 个 Parser | 当前 macOS Doctor 通过；原 7 个 Parser revision 漂移已联网恢复 |
+| Neovim 启动耗时 | 迁移后 0.069 / 0.033 / 0.033 秒；原 0.101 / 0.046 / 0.046 秒 |
+| Zsh 启动耗时 | 迁移后 0.491 / 0.280 / 0.310 秒；原 0.363 / 0.285 / 0.260 秒；热缓存接近，冷启动及波动仍需持续测量 |
+| Zsh 本机覆盖 | 隔离 HOME 启动和覆盖测试通过 |
+| fzf-lua | RPC socket 实际建立通过；完整终端交互未手工验证 |
+| tmux | 独立服务器配置加载、前缀与 terminfo 测试通过；现有会话未被重启 |
+| WezTerm | 真实 CLI 读取配置并输出按键表通过；图形界面交互未自动验证 |
+| Chezmoi 渲染、apply、幂等性 | Minimal/Development/Desktop 全部实际渲染通过；当前 macOS 连续部署后 diff 为空 |
+| 当前 macOS Desktop bootstrap / Doctor | 通过，重复 bootstrap 返回 0；Doctor 0 个必需项失败 |
+| Ubuntu 24.04 arm64 | 干净容器实际安装正在执行，首次测试发现并修复 APT 消费依赖清单标准输入问题 |
+| macOS / Ubuntu GitHub Actions | 工作流已添加，未实际在 GitHub 运行 |
+| WSL 平台判断 | 模拟内核字符串和 WSL_DISTRO_NAME 通过 |
+| WSL 真实环境 | 未验证（本机 macOS 无 WSL）；Windows WezTerm 和剪贴板交互仍需实机 |
+| 旧 Git commit 回滚后插件恢复 | 本地实际 Git checkout 回滚、重试集成测试通过；整套旧版本环境复现待验证 |
 
-本地测试使用 `make test`。仅 Minimal 的 `DOTFILES_TEST_PROFILE=minimal make test` 实际退出码为 0，Chezmoi 和 tmux socket 检查仍明确跳过。新增 Parser revision 检查后，当前数据导致整体非零退出；这不是语法错误，而是已安装 Parser 的实际版本漂移。CI 使用 `DOTFILES_TEST_STRICT=1` 禁止跳过必需检查。当前沙箱的本机测试不是干净环境的完整部署证明。
+本地严格验证：`DOTFILES_TEST_STRICT=1 make test` 退出 0，无必需检查跳过。当前正式部署配置由本仓库管理，原两仓库 Git 历史和原 tmux 工作区仍保留。
 
-仍需在具备网络、正常系统包管理器权限的机器运行真实 Bootstrap，检查 Chezmoi 源布局与模板、发布产物下载、Mason 与 parser 恢复、Doctor 幂等性及终端交互，再执行当前环境切换。
+本机迁移前备份在 `~/Backups/dotfiles-pre-refactor-20261130-112149`；首次真实接管前的 Chezmoi 配置备份在 `~/.local/state/dotfiles/backups/20261130-115225-595947`。
