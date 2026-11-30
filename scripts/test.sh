@@ -69,6 +69,9 @@ if HOME="$testdir/home" tmux -L "$socket" -f "$ROOT/home/dot_config/tmux/tmux.co
     test "$(tmux -L "$socket" show-options -gv default-terminal)" = tmux-256color
     tmux -L "$socket" kill-server
     printf '[OK] tmux configuration\n'
+    if [ -d "$testdir/data/nvim/lazy/lazy.nvim" ]; then
+        HOME="$testdir/home" DOTFILES_PROFILE=minimal XDG_CONFIG_HOME="$testdir/config" XDG_DATA_HOME="$testdir/data" XDG_STATE_HOME="$testdir/state" XDG_CACHE_HOME="$testdir/cache" bash "$ROOT/tests/integration/fzf.sh"
+    fi
 elif grep -qi 'operation not permitted' "$testdir/tmux-error"; then skip 'tmux socket unavailable in sandbox'
 else cat "$testdir/tmux-error"; exit 1; fi
 if [ "$failed" -ne 0 ]; then printf 'Validation failed; see errors above.\n'; exit 1; fi

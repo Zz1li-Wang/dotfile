@@ -15,9 +15,9 @@
 | LSP、格式化器 | Lua LS 实际连接，Rust LSP 仅一个客户端；StyLua、Ruff、Biome、Prettier 格式化通过 |
 | 插件 Git commit、Mason 18 个版本、41 个 Parser | 当前 macOS Doctor 通过；原 7 个 Parser revision 漂移已联网恢复 |
 | Neovim 启动耗时 | 迁移后 0.069 / 0.033 / 0.033 秒；原 0.101 / 0.046 / 0.046 秒 |
-| Zsh 启动耗时 | 迁移后 0.491 / 0.280 / 0.310 秒；原 0.363 / 0.285 / 0.260 秒；热缓存接近，冷启动及波动仍需持续测量 |
+| Zsh 启动耗时 | 迁移后 0.491 / 0.280 / 0.310 秒；原 0.363 / 0.285 / 0.260 秒；随后同一环境交替测量 8 轮，热启动中位数原 0.292 秒、新 0.298 秒（差 6 ms）；未证实性能改善 |
 | Zsh 本机覆盖 | 隔离 HOME 启动和覆盖测试通过 |
-| fzf-lua | RPC socket 实际建立通过；完整终端交互未手工验证 |
+| fzf-lua | RPC socket 实际建立及独立 tmux 会话中实际文件搜索、筛选并打开测试通过 |
 | tmux | 独立服务器配置加载、前缀与 terminfo 测试通过；现有会话未被重启 |
 | WezTerm | 真实 CLI 读取配置并输出按键表通过；图形界面交互未自动验证 |
 | Chezmoi 渲染、apply、幂等性 | Minimal/Development/Desktop 全部实际渲染通过；当前 macOS 连续部署后 diff 为空 |
