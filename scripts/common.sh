@@ -64,14 +64,20 @@ PYCONFIG
 # Atomically clone into a sibling directory; failed/interrupted clones never
 # replace an existing plugin checkout.
 restore_git() (
-    local dir=$1 url=$2 commit=$3 staging
+    local dir=$1 url=$2 commit=$3 staging attempt
     if [ ! -d "$dir/.git" ] && [ ! -f "$dir/.git" ]; then
         if [ -d "$dir" ]; then rmdir "$dir" 2>/dev/null || { echo "Not a Git checkout: $dir" >&2; return 1; }; fi
         [ ! -e "$dir" ] || { echo "Not a Git checkout: $dir" >&2; return 1; }
         mkdir -p "$(dirname "$dir")"
         staging=$(mktemp -d "$(dirname "$dir")/.plugin-clone.XXXXXX")
         trap 'rm -rf "$staging"' EXIT
-        git clone "$url" "$staging" || return 1
+        for attempt in 1 2 3; do
+            if git clone "$url" "$staging"; then break; fi
+            [ "$attempt" -lt 3 ] || return 1
+            rm -rf "$staging"
+            mkdir -p "$staging"
+            sleep "$attempt"
+        done
         mv "$staging" "$dir" || return 1
     fi
     [ -z "$(git -C "$dir" status --porcelain)" ] || { echo "Local changes: $dir" >&2; return 1; }
