@@ -5,13 +5,24 @@ apt_updated=0
 apt_run() {
     if [ "$(id -u)" -eq 0 ]; then DEBIAN_FRONTEND=noninteractive apt-get "$@"; else sudo env DEBIAN_FRONTEND=noninteractive apt-get "$@"; fi
 }
+apt_refresh() {
+    if [ "$apt_updated" = 0 ]; then apt_run update </dev/null || return 1; apt_updated=1; fi
+}
+apt_candidate_satisfies() {
+    local pkg=$1 minimum=$2 candidate
+    [ "$pkg" != '-' ] || return 1
+    apt_refresh || return 1
+    candidate=$(apt-cache policy "$pkg" | awk '/Candidate:/ {print $2; exit}')
+    [ -n "$candidate" ] && [ "$candidate" != '(none)' ] || return 1
+    [ "$minimum" = '-' ] || dpkg --compare-versions "$candidate" ge "$minimum"
+}
 install_pkg() {
     local pkg=$1
     [ "$pkg" != '-' ] || return 1
     if [ "$MANAGER" = brew ]; then
         if [[ "$pkg" == --cask:* ]]; then brew install --cask "${pkg#--cask:}"; else brew install "$pkg"; fi
     else
-        if [ "$apt_updated" = 0 ]; then apt_run update || return 1; apt_updated=1; fi
+        apt_refresh || return 1
         apt_run install -y "$pkg"
     fi
 }
@@ -47,7 +58,9 @@ while IFS=$'\t' read -r name cmd profile brew_pkg apt_pkg minimum required relea
     check_tool "$cmd" "$minimum" && continue
     pkg=$brew_pkg
     [ "$MANAGER" = brew ] || pkg=$apt_pkg
-    if ! install_pkg "$pkg" </dev/null && ! { [ "$MANAGER" = apt-get ] && install_release "$name" "$release" </dev/null; }; then
+    if [ "$MANAGER" = apt-get ] && [ "$release" != '-' ] && ! apt_candidate_satisfies "$pkg" "$minimum"; then
+        install_release "$name" "$release" </dev/null || { echo "Failed to install pinned release: $name" >&2; exit 1; }
+    elif ! install_pkg "$pkg" </dev/null && ! { [ "$MANAGER" = apt-get ] && install_release "$name" "$release" </dev/null; }; then
         [ "$required" = no ] && { echo "Optional: $name unavailable"; continue; }
         echo "Failed to install $name" >&2; exit 1
     fi
