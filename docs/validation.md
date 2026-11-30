@@ -22,7 +22,8 @@
 | WezTerm | 真实 CLI 读取配置并输出按键表通过；图形界面交互未自动验证 |
 | Chezmoi 渲染、apply、幂等性 | Minimal/Development/Desktop 全部实际渲染通过；当前 macOS 连续部署后 diff 为空 |
 | 当前 macOS Desktop bootstrap / Doctor | 通过，重复 bootstrap 返回 0；Doctor 0 个必需项失败 |
-| Ubuntu 24.04 arm64 | 干净容器实际安装正在执行，首次测试发现并修复 APT 消费依赖清单标准输入问题 |
+| Ubuntu 24.04 arm64 Minimal | 全新 HOME 的真实 Bootstrap、Doctor、严格测试和再次部署均通过；无显示环境、无编译器，首次 Git TLS 中断后重复执行成功 |
+| Ubuntu 24.04 arm64 Development | 容器部署进行中；已修复 APT 消费清单标准输入问题，首次 503 下载中断后重试 |
 | macOS / Ubuntu GitHub Actions | 工作流已添加，未实际在 GitHub 运行 |
 | WSL 平台判断 | 模拟内核字符串和 WSL_DISTRO_NAME 通过 |
 | WSL 真实环境 | 未验证（本机 macOS 无 WSL）；Windows WezTerm 和剪贴板交互仍需实机 |
