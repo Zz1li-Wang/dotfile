@@ -1,0 +1,14 @@
+.config/nvim/.gitignore
+.config/nvim/README.md
+.config/tmux/install.sh
+.config/tmux/plugins
+.config/tmux/plugins/**
+{{ if ne .profile "desktop" }}
+.wezterm.lua
+{{ end }}
+{{ if eq .profile "minimal" }}
+.config/yazi
+.config/yazi/**
+.config/lazygit
+.config/lazygit/**
+{{ end }}

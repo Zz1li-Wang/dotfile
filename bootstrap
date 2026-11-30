@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+if [ "$#" -gt 0 ]; then
+    [ "$#" -eq 2 ] && [ "$1" = --profile ] || { echo 'Usage: ./bootstrap [--profile minimal|development|desktop]' >&2; exit 2; }
+    export DOTFILES_PROFILE=$2
+fi
+source scripts/common.sh
+bash scripts/install.sh
+bash scripts/apply.sh
+bash scripts/sync.sh
+bash scripts/doctor.sh

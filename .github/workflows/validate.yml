@@ -1,0 +1,29 @@
+name: Validate dotfiles
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  bootstrap-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-24.04]
+        profile: [development, minimal]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bootstrap in isolated home
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/dotfiles-home"
+          mkdir -p "$HOME"
+          export XDG_CONFIG_HOME="$HOME/.config"
+          export XDG_DATA_HOME="$HOME/.local/share"
+          export XDG_STATE_HOME="$HOME/.local/state"
+          export XDG_CACHE_HOME="$HOME/.cache"
+          ./bootstrap --profile ${{ matrix.profile }}
+          make doctor
+          make apply
+          make diff
+          DOTFILES_TEST_STRICT=1 DOTFILES_TEST_PROFILE=${{ matrix.profile }} make test

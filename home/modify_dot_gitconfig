@@ -1,0 +1,9 @@
+#!/bin/sh
+# Preserve local Git configuration verbatim; append the include only once.
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT HUP INT TERM
+cat > "$tmp"
+cat "$tmp"
+if ! grep -Fq '~/.config/git/dotfiles.inc' "$tmp"; then
+    printf '\n[include]\n\tpath = ~/.config/git/dotfiles.inc\n'
+fi
