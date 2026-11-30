@@ -1,8 +1,11 @@
-local runners = require("config.languages").read().runner
+local manifest = require("config.languages").read()
+local runners = manifest.runner
 
 local filetypes = {}
 for ft, cmd in pairs(runners) do
-    if vim.fn.executable(cmd[1]) == 1 then table.insert(filetypes, ft) end
+    if vim.fn.executable(manifest.runtime[ft] or cmd[1]) == 1 and vim.fn.executable(cmd[1]) == 1 then
+        table.insert(filetypes, ft)
+    end
 end
 
 return {

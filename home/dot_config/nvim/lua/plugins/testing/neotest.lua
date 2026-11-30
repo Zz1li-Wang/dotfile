@@ -1,4 +1,3 @@
-local map = vim.keymap.set
 return {
 	{
 		"nvim-neotest/neotest",
@@ -72,15 +71,25 @@ return {
 		},
 		config = function ()
 			local neotest = require("neotest")
-			neotest.setup({
-				adapters = {
-					require("neotest-python")({
-						runner = "pytest",
-						args = { "--log-level", "DEBUG" , "-vv", "-s"},
-					}),
-					require("neotest-plenary"),
-					require('rustaceanvim.neotest'),
-				},
+            local adapters = {}
+            local manifest = require("config.languages").read()
+            local languages = vim.tbl_keys(manifest.test)
+            table.sort(languages)
+            for _, language in ipairs(languages) do
+                local module = manifest.test[language]
+                if module == "neotest-python" then
+                    if vim.fn.executable("python3") == 1 then
+                        table.insert(adapters, require(module)({
+                            runner = "pytest",
+                            args = { "--log-level", "DEBUG", "-vv", "-s" },
+                        }))
+                    end
+                elseif language ~= "rust" or vim.fn.executable("cargo") == 1 then
+                    table.insert(adapters, require(module))
+                end
+            end
+            neotest.setup({
+                adapters = adapters,
 				status = {
 					enabled = true,
 					signs = true,
