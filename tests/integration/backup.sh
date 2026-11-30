@@ -23,6 +23,7 @@ test "$(cat "$host/home/.config/nvim/init.lua")" = original
 mkdir -p "$host/legacy/lua/plugins"
 printf 'old spec\n' > "$host/legacy/lua/plugins/obsolete.lua"
 printf 'local override\n' > "$host/legacy/local.lua"
+printf '[user]\n name = Local Test\n' > "$host/home/.gitconfig"
 git init -q "$host/legacy"
 git -C "$host/legacy" add init.lua lua/plugins/obsolete.lua
 backup=$(HOME="$host/home" XDG_STATE_HOME="$host/state" DOTFILES_PROFILE=development python3 "$root/scripts/backup.py" --detach-symlinks)
