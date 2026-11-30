@@ -3,6 +3,7 @@ import datetime
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 home = Path.home()
@@ -40,8 +41,20 @@ if "--detach-symlinks" in sys.argv:
         p = home / name
         if p.is_symlink():
             if p.is_dir():
+                # Old tracked Neovim modules must not survive the directory
+                # migration: lazy.nvim would import both old and new specs.
+                tracked = []
+                if name == ".config/nvim":
+                    result = subprocess.run(["git", "-C", str(p.resolve()), "ls-files", "-z"], capture_output=True)
+                    if result.returncode == 0:
+                        tracked = [os.fsdecode(x) for x in result.stdout.split(b"\0") if x]
                 p.unlink()
                 shutil.copytree(backup / "resolved" / name, p, symlinks=True)
+                for rel in tracked:
+                    target = p / rel
+                    if target.is_symlink() or target.is_file():
+                        target.unlink()
+
             elif p.is_file():
                 p.unlink()
                 shutil.copy2(backup / "resolved" / name, p)

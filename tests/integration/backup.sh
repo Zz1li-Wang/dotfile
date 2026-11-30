@@ -18,4 +18,16 @@ rm -rf "$host/home/.config/nvim"
 cp -P "$backup/original/.config/nvim" "$host/home/.config/nvim"
 test -L "$host/home/.config/nvim"
 test "$(cat "$host/home/.config/nvim/init.lua")" = original
+# A Git-backed legacy Neovim directory must not retain obsolete tracked
+# plugin specs, but unmanaged local configuration must survive.
+mkdir -p "$host/legacy/lua/plugins"
+printf 'old spec\n' > "$host/legacy/lua/plugins/obsolete.lua"
+printf 'local override\n' > "$host/legacy/local.lua"
+git init -q "$host/legacy"
+git -C "$host/legacy" add init.lua lua/plugins/obsolete.lua
+backup=$(HOME="$host/home" XDG_STATE_HOME="$host/state" DOTFILES_PROFILE=development python3 "$root/scripts/backup.py" --detach-symlinks)
+test ! -e "$host/home/.config/nvim/lua/plugins/obsolete.lua"
+test "$(cat "$host/home/.config/nvim/local.lua")" = "local override"
+test -f "$backup/resolved/.config/nvim/lua/plugins/obsolete.lua"
+test -f "$host/legacy/lua/plugins/obsolete.lua"
 printf 'Backup and legacy symlink migration passed\n'

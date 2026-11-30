@@ -11,6 +11,8 @@ printf 'export LOCAL_TEST=1\n' > "$HOME/.zshrc.local"
 export DOTFILES_PROFILE=minimal
 bash "$root/scripts/apply.sh" > "$host/apply.log"
 test -f "$HOME/.config/nvim/init.lua"
+test -f "$HOME/.config/nvim/lua/overseer/template/user/run_file.lua"
+test ! -e "$HOME/.config/nvim/lua/overseer/template/user/literal_run_file.lua"
 test ! -e "$HOME/.wezterm.lua"
 test ! -e "$HOME/.config/yazi"
 test "$(git config --global user.name)" = 'Local Test'
@@ -19,6 +21,10 @@ test -x "$HOME/.local/bin/tmux-sessionizer"
 test -x "$HOME/.config/tmux/scripts/tmux-path-abbrev.sh"
 bash "$root/scripts/apply.sh" >> "$host/apply.log"
 test -z "$(bash -c 'source "$1/scripts/common.sh"; cm diff' _ "$root")"
+export DOTFILES_PROFILE=development
+bash "$root/scripts/apply.sh" >> "$host/apply.log"
+test -f "$HOME/.config/yazi/yazi.toml"
+test ! -e "$HOME/.wezterm.lua"
 export DOTFILES_PROFILE=desktop DOTFILES_WSL_DISTRO=TestUbuntu
 bash "$root/scripts/apply.sh" >> "$host/apply.log"
 test -f "$HOME/.wezterm.lua"
