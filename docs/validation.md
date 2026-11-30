@@ -27,6 +27,6 @@
 | WSL 真实环境 | 未验证 |
 | 版本回滚后的下载恢复 | 未验证 |
 
-本地测试使用 `make test`。新增 Parser revision 检查后，当前数据导致整体非零退出；这不是语法错误，而是已安装 Parser 的实际版本漂移。CI 使用 `DOTFILES_TEST_STRICT=1` 禁止跳过必需检查。当前沙箱的本机测试不是干净环境的完整部署证明。
+本地测试使用 `make test`。仅 Minimal 的 `DOTFILES_TEST_PROFILE=minimal make test` 实际退出码为 0，Chezmoi 和 tmux socket 检查仍明确跳过。新增 Parser revision 检查后，当前数据导致整体非零退出；这不是语法错误，而是已安装 Parser 的实际版本漂移。CI 使用 `DOTFILES_TEST_STRICT=1` 禁止跳过必需检查。当前沙箱的本机测试不是干净环境的完整部署证明。
 
 仍需在具备网络、正常系统包管理器权限的机器运行真实 Bootstrap，检查 Chezmoi 源布局与模板、发布产物下载、Mason 与 parser 恢复、Doctor 幂等性及终端交互，再执行当前环境切换。
