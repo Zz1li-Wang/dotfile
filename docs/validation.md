@@ -23,12 +23,17 @@
 | Chezmoi 渲染、apply、幂等性 | Minimal/Development/Desktop 全部实际渲染通过；当前 macOS 连续部署后 diff 为空 |
 | 当前 macOS Desktop bootstrap / Doctor | 通过，重复 bootstrap 返回 0；Doctor 0 个必需项失败 |
 | Ubuntu 24.04 arm64 Minimal | 全新 HOME 的真实 Bootstrap、Doctor、严格测试和再次部署均通过；无显示环境、无编译器，首次 Git TLS 中断后重复执行成功 |
-| Ubuntu 24.04 arm64 Development | 容器部署进行中；已修复 APT 消费清单标准输入问题，首次 503 下载中断后重试 |
+| Ubuntu 24.04 arm64 Development | 真正干净的 Ubuntu 容器完成系统依赖、全部锁定插件、18 个 Mason 工具及 41 个声明 Parser 安装；Bootstrap、严格测试、Doctor 和重复部署均返回 0 |
+| Ubuntu Development 断网验证 | Docker bridge 网络断开，确认网络列表为空；完整严格测试（包括实际 LSP、格式化、交互式 fzf）及 Doctor 返回 0 |
 | macOS / Ubuntu GitHub Actions | 工作流已添加，未实际在 GitHub 运行 |
 | WSL 平台判断 | 模拟内核字符串和 WSL_DISTRO_NAME 通过 |
 | WSL 真实环境 | 未验证（本机 macOS 无 WSL）；Windows WezTerm 和剪贴板交互仍需实机 |
 | 旧 Git commit 回滚后插件恢复 | 本地 Git fixture 测试通过；另将真实仓库配置及插件数据复制至隔离 HOME，在两个测试提交间切换，实际 make sync 将 Undotree 恢复到上一 commit 并再次恢复当前 commit，Doctor 通过 |
 
+Ubuntu 首装过程真实暴露并修复了 APT 读取清单标准输入、临时 Git TLS/503 下载失败、首次 Parser 缺失，以及 Ubuntu Rust 1.75 不满足锁定 rust-analyzer 最低 1.94 的问题。Rustup 固定安装 1.96.1 后最终测试不再出现旧工具链警告。
+
 本地严格验证：`DOTFILES_TEST_STRICT=1 make test` 退出 0，无必需检查跳过。当前正式部署配置由本仓库管理，原两仓库 Git 历史和原 tmux 工作区仍保留。
 
 本机迁移前备份在 `~/Backups/dotfiles-pre-refactor-20261130-112149`；首次真实接管前的 Chezmoi 配置备份在 `~/.local/state/dotfiles/backups/20261130-115225-595947`。
+
+完整本机验证日志保存在 `~/Backups/dotfiles-validation-20261130`（本机私有，不提交 Git）。

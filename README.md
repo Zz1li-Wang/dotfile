@@ -33,4 +33,4 @@ cd dotfile
 - [重构前基线](docs/baseline.md)
 - [实际验证状态](docs/validation.md)
 
-**当前 macOS Desktop 已通过实际部署与重复执行验证。** Ubuntu 与 WSL 的实际验证进度见 [验收记录](docs/validation.md)。
+**macOS Desktop、Ubuntu 24.04 ARM64 Development 和 Minimal 已通过实际部署、严格测试与重复执行验证。** Ubuntu Development 另完成断网测试；WSL 实机与 GitHub Actions 执行尚未验证，详见 [验收记录](docs/validation.md)。

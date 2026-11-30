@@ -31,7 +31,7 @@ Chezmoi 使用独立的 `~/.config/dotfiles/chezmoi.toml`，不覆盖本机已�
 
 ## 新增依赖
 
-- 系统工具：在 tools.tsv 增加唯一的一行；跨平台包名不同分别填写 brew/apt 列；如果 Ubuntu 必须使用官方发布产物，需要在 install.sh 增加该工具的下载/解包方式并记录固定版本。
+- 系统工具：在 tools.tsv 增加唯一的一行；跨平台包名不同分别填写 brew/apt 列；如果 Ubuntu 必须使用官方发布产物，需要在 install.sh 增加该工具的下载/解包方式并记录固定版本。Rust 工具链要求至少 1.94（对应现有锁定 rust-analyzer 的最低版本）；APT 候选版本不足时用官方 Rustup 安装清单中的固定工具链，不修改 Shell 启动文件。
 - Zsh/tmux 插件：选择 Git commit，写入 plugins.lock；安装和检查均使用该文件。
 - 语言：修改 languages.json 中 lsp、mason、parsers、formatters、runtime、runner、test 的相应记录；声明新运行时的系统依赖。新测试适配器还需在 Neotest 插件 spec 集成。
 - Neovim 插件：在 plugins/ 增加或调整 spec，并通过显式更新生成 lockfile；不要直接在启动时增加网络安装逻辑。
