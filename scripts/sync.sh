@@ -15,7 +15,9 @@ lock="$HOME/.config/nvim/lazy-lock.json"
 saved=$(mktemp)
 cp "$lock" "$saved"
 trap 'cp "$saved" "$lock"; rm -f "$saved"' EXIT
-DOTFILES_SYNC=1 nvim --headless '+Lazy! restore' +qa
+if ! python3 "$ROOT/scripts/check-lock.py"; then
+    DOTFILES_SYNC=1 nvim --headless '+Lazy! restore' +qa
+fi
 cp "$saved" "$lock"
 python3 "$ROOT/scripts/check-lock.py"
 # Prepare Blink's native fuzzy matcher during deployment only; Lua fallback
