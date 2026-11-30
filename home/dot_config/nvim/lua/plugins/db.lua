@@ -3,6 +3,7 @@ return {
 
 	{
 		"kristijanhusak/vim-dadbod-ui",
+        cond = require("config.languages").development,
 		dependencies = { "tpope/vim-dadbod" },
 		cmd = { "DBUI", "DBUIToggle", "DBUIAddConnection", "DBUIFindBuffer" },
 		init = function()
@@ -14,6 +15,7 @@ return {
 	-- SQL 语法高亮/补全增强（可选）
 	{
 		"kristijanhusak/vim-dadbod-completion",
+        cond = require("config.languages").development,
 		dependencies = { "tpope/vim-dadbod" },
 		ft = { "sql", "mysql", "plsql" },
 	},

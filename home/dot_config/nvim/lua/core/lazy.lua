@@ -1,14 +1,8 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
-if not vim.loop.fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable", -- latest stable release
-		lazypath,
-	})
+if not vim.uv.fs_stat(lazypath) then
+    vim.schedule(function() vim.notify("Run make sync to install plugins", vim.log.levels.WARN) end)
+    return
 end
 vim.g.lazydev_enabled = true -- 开启lazydev
 vim.opt.rtp:prepend(lazypath)
@@ -25,6 +19,8 @@ require("lazy").setup(
 		-- checker = { enabled = true },
 		change_detection = { notify = false },
 		defaults = { lazy = true },
+        install = { missing = vim.env.DOTFILES_SYNC == "1" },
+        checker = { enabled = false },
 		-- 当前插件均不依赖 LuaRocks，避免初始化未使用的独立 Lua 工具链。
 		rocks = { enabled = false },
 		-- Copilot 带有体积较大的多平台运行时，网络较慢时默认的

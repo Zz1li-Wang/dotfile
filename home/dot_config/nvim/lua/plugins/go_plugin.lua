@@ -3,6 +3,7 @@ return {
 		-- dir = "~/dev/go-impl.nvim",
 		"fang2hou/go-impl.nvim",
 		ft = "go",
+        cond = require("config.languages").development,
 		dependencies = {
 			"MunifTanjim/nui.nvim",
 			"nvim-lua/plenary.nvim",

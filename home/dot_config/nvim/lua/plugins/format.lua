@@ -9,20 +9,10 @@ return {
 	{
 		"stevearc/conform.nvim",
 		event = "BufReadPost",
+            cond = require("config.languages").development,
 		config = function()
 			require("conform").setup({
-				formatters_by_ft = {
-					lua             = { "stylua" },
-					python          = { "ruff_format" },
-					css             = { "biome" },
-					javascript      = { "biome" },
-					javascriptreact = { "biome" },
-					typescript      = { "biome" },
-					typescriptreact = { "biome" },
-					json            = { "biome" },
-					jsonc           = { "biome" },
-					html            = { "prettier" },
-				},
+				formatters_by_ft = require("config.languages").read().formatters,
 				format_after_save = function(bufnr)
 					if not format_on_save_filetypes[vim.bo[bufnr].filetype] then
 						return

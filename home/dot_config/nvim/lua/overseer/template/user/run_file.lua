@@ -1,15 +1,9 @@
-local runners = {
-	lua = { "lua" },
-	python = { "uv", "run" },
-	go = { "go", "run" },
-	typescript = { "bun", "run" },
-	javascript = { "bun", "run" },
-	typescriptreact = { "bun", "run" },
-	javascriptreact = { "bun", "run" },
-	rust = { "cargo", "run" },
-}
+local runners = require("config.languages").read().runner
 
-local filetypes = vim.tbl_keys(runners)
+local filetypes = {}
+for ft, cmd in pairs(runners) do
+    if vim.fn.executable(cmd[1]) == 1 then table.insert(filetypes, ft) end
+end
 
 return {
 	name = "run file",

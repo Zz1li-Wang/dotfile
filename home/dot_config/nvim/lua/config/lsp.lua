@@ -1,42 +1,3 @@
-local ensure_installed_list = {
-	"lua_ls",
-
-	-- "pyright",
-	-- "basedpyright",
-	-- "ty",
-    "zuban",
-    "zls",
-	"ruff",
-
-	"gopls",
-	"clangd",
-	-- "csharp_ls",
-	"ts_ls",
-	"rust_analyzer",
-
-	-- web dev
-	"eslint",
-	"cssls",
-	"html",
-	"postgres_lsp",
-	-- "sqlls",
-
-	--config
-	"yamlls",
-	"jsonls",
-	-- "buf_ls",
-	"protols",
-	"tailwindcss",
-    "helm_ls"
-	-- formatters
-	-- "isort",
-	-- "black",
-	-- "prettier",
-	-- "codespell",
-
-	-- "ruff"
-}
-
 local lsp_on_attach = function(_, bufnr)
 	-- NOTE: Remember that lua is a real programming language, and as such it is possible
 	-- to define small helper and utility functions so you don't have to repeat yourself
@@ -63,7 +24,7 @@ local lsp_on_attach = function(_, bufnr)
 	end, "Rename")
 	-- nmap("<leader>ot", "<cmd>Lspsaga outline<CR>", "OutLine")
 
-	local fzf_lua = require("fzf-lua")
+	local fzf_lua = setmetatable({}, { __index = function(_, key) return function(...) return require("fzf-lua")[key](...) end end })
 	nmap("<leader>ca", function()
 		fzf_lua.lsp_code_actions()
 	end, "Code Action")
@@ -101,6 +62,5 @@ local lsp_on_attach = function(_, bufnr)
 end
 
 return {
-	ensure_installed_list = ensure_installed_list,
 	lsp_on_attach = lsp_on_attach,
 }

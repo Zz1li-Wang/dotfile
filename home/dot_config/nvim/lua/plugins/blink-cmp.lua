@@ -99,7 +99,7 @@ return {
 			-- elsewhere in your config, without redefining it, due to `opts_extend`
 			sources = {
 				default = { 'lsp', 'buffer', 'snippets', 'path' },
-				per_filetype = { sql = { 'snippets', 'dadbod', 'buffer', 'lsp' }, mysql = { 'dadbod', 'buffer' }, plsql = { 'dadbod', 'buffer' } },
+				per_filetype = { sql = function() return require('config.languages').development() and { 'snippets', 'dadbod', 'buffer', 'lsp' } or { 'buffer', 'path' } end, mysql = function() return require('config.languages').development() and { 'dadbod', 'buffer' } or { 'buffer' } end, plsql = function() return require('config.languages').development() and { 'dadbod', 'buffer' } or { 'buffer' } end },
 				providers = {
 					dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
 					cmdline = {

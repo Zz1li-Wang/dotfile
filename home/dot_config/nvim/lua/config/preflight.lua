@@ -36,7 +36,7 @@ function M.treesitter_ready()
 			"treesitter-tools",
 			"Treesitter parser installation skipped. Missing: "
 				.. table.concat(missing, ", ")
-				.. ". Run ~/dotfile/install_dependencies_ubuntu.sh, then :TSUpdate.",
+				.. ". Run make install, then :TSUpdate.",
 			vim.log.levels.ERROR
 		)
 		return false
@@ -66,7 +66,7 @@ function M.filter_lsp_servers(servers)
 	if #skipped > 0 then
 		M.notify_once(
 			"lsp-runtimes",
-			"Mason skipped: " .. table.concat(skipped, ", ") .. ". Run ~/dotfile/install_dependencies_ubuntu.sh.",
+			"Mason skipped: " .. table.concat(skipped, ", ") .. ". Run make install.",
 			vim.log.levels.WARN
 		)
 	end

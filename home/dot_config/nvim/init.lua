@@ -1,13 +1,8 @@
--- 添加lua搜索路径
+require("core.options")
+require("core.lazy")
+require("core.keymaps")
+require("core.autocmds")
+require("core.commands")
 
---local home = os.getenv("HOME")
---local path = home .. "/.config/nvim/"
---package.path = path .. "?.lua;"
-
--- 导入键位&&设置&&插件
-
-require "settings"
-require "lazynvim"
-require "keymaps"
-require "autocmd"
-require "usercmd"
+local local_config = vim.fn.stdpath("config") .. "/local.lua"
+if vim.uv.fs_stat(local_config) then dofile(local_config) end

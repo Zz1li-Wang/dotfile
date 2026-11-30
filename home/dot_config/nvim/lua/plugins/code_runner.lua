@@ -40,6 +40,7 @@ end
 
 return {
 	"stevearc/overseer.nvim",
+    cond = require("config.languages").development,
 	keys = {
 		{ "<leader>ri", "<cmd>OverseerRun<CR>", desc = "Run Task" },
 		{ "<leader>ro", "<cmd>OverseerToggle<CR>", desc = "Toggle Overseer" },

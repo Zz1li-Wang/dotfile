@@ -14,7 +14,12 @@ map("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 -- ESC
 map("i", "<C-c>", "<ESC>")
 
-map("n", "<Esc>", "<cmd>noh<CR>")
+map("n", "<Esc>", function()
+    local mc = package.loaded["multicursor-nvim"]
+    if mc and not mc.cursorsEnabled() then mc.enableCursors()
+    elseif mc and mc.hasCursors() then mc.clearCursors()
+    else vim.cmd.nohlsearch(); vim.lsp.buf.clear_references() end
+end, { desc = "Clear cursors or search highlights" })
 
 -- map('i', '<CAPSLOCK>', '<ESC>', opt)
 map("n", "j", [[v:count ? 'j' : 'gj']], { noremap = true, expr = true })

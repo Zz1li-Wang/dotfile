@@ -4,54 +4,7 @@ return {
 		branch = 'main',
 		event = 'VeryLazy',
 		lazy = false,
-		build = ':TSUpdate',
 		config = function()
-			if not require('preflight').treesitter_ready() then
-				return
-			end
-			local ts = require('nvim-treesitter')
-			ts.install({
-				"bash",
-				"c",
-				"cpp",
-				"comment",
-				"css",
-				"diff",
-				"dockerfile",
-				"elixir",
-				"git_config",
-				"gitcommit",
-				"gitignore",
-				"go",
-				"groovy",
-				"html",
-				"http",
-				"helm",
-				"java",
-				"javascript",
-				"json",
-				"lua",
-				"make",
-				"markdown",
-				"markdown_inline",
-				"nginx",
-				"python",
-				"regex",
-				"rst",
-				"rust",
-				"scss",
-				"sql",
-				"ssh_config",
-				"terraform",
-				"toml",
-				"tsx",
-				"typescript",
-				"typst",
-				"vim",
-				"vimdoc",
-				"yaml",
-				"zsh"
-			})
 			vim.treesitter.language.register("groovy", {"jenkinsfile", "Jenkinsfile"})
 		end
 	},

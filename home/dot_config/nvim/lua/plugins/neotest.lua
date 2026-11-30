@@ -2,13 +2,13 @@ local map = vim.keymap.set
 return {
 	{
 		"nvim-neotest/neotest",
+        cond = require("config.languages").development,
 		dependencies = {
 			"nvim-neotest/nvim-nio",
 			"nvim-lua/plenary.nvim",
             "nvim-treesitter/nvim-treesitter",
 			"nvim-neotest/neotest-plenary",
 			"nvim-neotest/neotest-python",
-			"mrcjkb/rustaceanvim",
 
 		},
 		cmd = { "Neotest", "NeotestRun", "NeotestSummary", "NeotestOutput" },

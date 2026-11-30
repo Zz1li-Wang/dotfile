@@ -2,6 +2,7 @@ return {
 	{
 		"zbirenbaum/copilot.lua",
 		cmd = "Copilot",
+        cond = require("config.languages").development,
 		event = "InsertEnter",
 		dependencies = {
 			"copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality

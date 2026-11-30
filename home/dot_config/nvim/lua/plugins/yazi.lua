@@ -3,6 +3,7 @@ return
 {
     "mikavilpas/yazi.nvim",
     cmd = "Yazi",
+    cond = function() return require("config.languages").development() and vim.fn.executable("yazi") == 1 end,
     keys = {
         -- 👇 in this section, choose your own keymappings!
         {

@@ -39,14 +39,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	pattern = "*",
 	callback = function(args)
 		local bufnr = args.buf
-		local lsp = require("lsp_setting")
+		local lsp = require("config.lsp")
 		lsp.lsp_on_attach(nil, bufnr)
 		local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
 		-- Enable LSP-based folding if supported.
 		if client:supports_method('textDocument/foldingRange', bufnr) then
-			vim.o.foldmethod = 'expr'
-			vim.o.foldexpr = 'v:lua.vim.lsp.foldexpr()'
-			vim.o.foldtext = 'v:lua.vim.lsp.foldtext()'
+			vim.wo.foldmethod = 'expr'
+			vim.wo.foldexpr = 'v:lua.vim.lsp.foldexpr()'
+			vim.wo.foldtext = 'v:lua.vim.lsp.foldtext()'
 		end
 	end,
 })
@@ -60,7 +60,8 @@ vim.api.nvim_create_autocmd("FileType", {
 		local bufnr = args.buf
 		local filetype = args.match
 		local lang = vim.treesitter.language.get_lang(filetype)
-		if lang and vim.treesitter.language.add(lang) then
+		local ok, available = pcall(vim.treesitter.language.add, lang or "")
+		if lang and ok and available then
 			-- Highlighting
 			vim.treesitter.start(bufnr, lang)
 			-- Folds

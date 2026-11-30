@@ -10,7 +10,8 @@ return {
 		-- compilation output, add:
 		-- { "m00qek/baleia.nvim", tag = "v1.3.0" },
 	},
-	lazy = false,
+	lazy = true,
+    cmd = { "Compile", "Recompile" },
 	keys = {
 		{ "<leader>x", "<cmd>Compile<cr>", desc = "Compile" },
 	},

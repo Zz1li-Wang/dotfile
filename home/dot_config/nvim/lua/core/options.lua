@@ -19,7 +19,7 @@ option.tabstop = 4
 option.softtabstop = 4
 option.shiftround = true
 
-option.undodir = os.getenv("HOME") .. "/.vim/undodir"
+-- Use Neovim XDG undo directory (legacy history is migrated by sync).
 option.undofile = true
 -- 显示行号
 
@@ -97,6 +97,7 @@ option.splitright = true
 
 -- option.completeopt = "menu,menuone,noselect,noinsert"
 option.termguicolors = true
+option.winborder = "rounded"
 
 -- 样式
 -- option.background = "light"

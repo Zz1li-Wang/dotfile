@@ -18,11 +18,6 @@ return {
 		},
 	},
 	{
-		"smjonas/inc-rename.nvim",
-		event = "BufReadPre",
-		opts = {},
-	},
-	{
 		"windwp/nvim-ts-autotag",
 
 		event = "BufReadPre",
@@ -122,7 +117,7 @@ return {
 	{
 		"kylechui/nvim-surround",
 		version = "*", -- Use for stability; omit to use `main` branch for the latest features
-		event = "InsertEnter",
+		event = { "BufReadPost", "BufNewFile", "VeryLazy" },
 		config = function()
 			require("nvim-surround").setup({
 				-- Configuration here, or leave empty to use defaults
@@ -184,16 +179,7 @@ return {
 			map({ "n", "v" }, "<C-M-x>", mc.deleteCursor)
 			map("n", "<C-M-i>", mc.alignCursors)
 			map("n", "<C-M-leftmouse>", mc.handleMouse)
-			map("n", "<Esc>", function()
-				if not mc.cursorsEnabled() then
-					mc.enableCursors()
-				elseif mc.hasCursors() then
-					mc.clearCursors()
-				else -- fallback to clear highlights
-					vim.cmd("noh")
-					vim.lsp.buf.clear_references()
-				end
-			end)
+
 		end,
 	},
 	{

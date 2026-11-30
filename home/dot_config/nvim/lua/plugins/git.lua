@@ -47,6 +47,7 @@ return {
 	{
 		"NicholasZolton/neojj",
 		cmd = "Neojj",
+        cond = function() return vim.fn.executable("jj") == 1 end,
 		keys = {
 			{ "<leader>gj", ":Neojj<CR>", desc = "Open Neojj" },
 		},

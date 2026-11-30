@@ -4,11 +4,10 @@ return {
 		-- optional for icon support
 		dependencies = {
 			"nvim-tree/nvim-web-devicons",
-			{ "junegunn/fzf", build = "./install --bin" },
 			"trouble.nvim",
 		},
-        lazy = false,
-		cmd = "FzfLua",
+        lazy = true,
+		cmd = { "FzfLua", "Fd" },
 		keys = {
 			{ "<leader>ff", ":FzfLua files<CR>", desc = "find files" },
 			{ "<leader>fg", ":FzfLua live_grep<CR>", desc = "grep file" },
