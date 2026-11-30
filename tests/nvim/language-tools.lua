@@ -24,6 +24,17 @@ local ok, err = xpcall(function()
         assert(rust_clients() == 1, "duplicate Rust LSP")
         print("Rust LSP attached exactly once")
     end
+    vim.fn.writefile({ '{"name":"dotfiles/php-smoke"}' }, fixture .. "/composer.json")
+    vim.fn.writefile({ "<?php", "/** Example. */", "function example(): string { return 'ok'; }", "example();" }, fixture .. "/index.php")
+    vim.cmd.edit(fixture .. "/index.php")
+    assert(vim.wait(20000, function()
+        return #vim.lsp.get_clients({ bufnr = 0, name = "intelephense" }) == 1
+    end, 100), "PHP Intelephense failed to attach")
+    local php_client = vim.lsp.get_clients({ bufnr = 0, name = "intelephense" })[1]
+    assert(php_client:supports_method("textDocument/completion"), "PHP completion unavailable")
+    assert(php_client:supports_method("textDocument/definition"), "PHP definition unavailable")
+    assert(vim.treesitter.get_parser(0, "php"):parse()[1], "PHP parser unavailable")
+    print("PHP Intelephense and Treesitter verified")
     local cases = {
         { "py", "x=1", "x = 1" },
         { "json", '{"a":1}', '"a": 1' },

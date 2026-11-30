@@ -43,3 +43,7 @@ Chezmoi 使用独立的 `~/.config/dotfiles/chezmoi.toml`，不覆盖本机已�
 ## 参考上游资料
 
 Chezmoi 源目录布局依据 [Source root 规则](https://www.chezmoi.io/reference/special-files/chezmoiroot/)；官方 Linux 发布产物的文件命名已对照 [Chezmoi](https://github.com/twpayne/chezmoi/releases/expanded_assets/v2.74.2)、[Neovim](https://github.com/neovim/neovim/releases/expanded_assets/v0.12.6)、[Tree-sitter](https://github.com/tree-sitter/tree-sitter/releases/expanded_assets/v0.27.2)、[Lazygit](https://github.com/jesseduffield/lazygit/releases/expanded_assets/v0.66.3)、[Yazi](https://github.com/sxyazi/yazi/releases/expanded_assets/v26.9.1) 和 [StyLua](https://github.com/JohnnyMorganz/StyLua/releases/expanded_assets/v2.6.0)。产物实际下载、解包和执行需要在联网测试环境继续验证。
+
+## PHP 支持
+
+Development / Desktop 通过统一语言清单锁定 Intelephense 与 PHP、PHP-only、PHPDoc Parser；Node 已由系统依赖清单提供，无需为语言服务器另外安装 PHP CLI 或 Composer。含 Git 根目录或 composer.json 的 PHP 项目打开时自动启用 LSP。需要执行 PHP 程序或 Composer 命令时，可按项目选择本机或容器运行时。

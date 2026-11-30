@@ -16,7 +16,8 @@
     "jsonls": "json-lsp",
     "protols": "protols",
     "tailwindcss": "tailwindcss-language-server",
-    "helm_ls": "helm-ls"
+    "helm_ls": "helm-ls",
+    "intelephense": "intelephense"
   },
   "mason": {
     "biome": "2.6.7",
@@ -36,7 +37,8 @@
     "typescript-language-server": "6.1.0",
     "yaml-language-server": "2.0.0",
     "zls": "0.17.0",
-    "zuban": "0.10.2"
+    "zuban": "0.10.2",
+    "intelephense": "1.18.5"
   },
   "parsers": [
     "bash",
@@ -64,6 +66,9 @@
     "markdown",
     "markdown_inline",
     "nginx",
+    "php",
+    "php_only",
+    "phpdoc",
     "python",
     "regex",
     "rst",
