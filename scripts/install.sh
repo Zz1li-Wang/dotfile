@@ -3,7 +3,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 command -v "$MANAGER" >/dev/null || { echo "Install $MANAGER first" >&2; exit 1; }
 apt_updated=0
 apt_run() {
-    if [ "$(id -u)" -eq 0 ]; then DEBIAN_FRONTEND=noninteractive apt-get "$@"; else sudo env DEBIAN_FRONTEND=noninteractive apt-get "$@"; fi
+    if [ "$(id -u)" -eq 0 ]; then DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 "$@"; else sudo env DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 "$@"; fi
 }
 apt_refresh() {
     if [ "$apt_updated" = 0 ]; then apt_run update </dev/null || return 1; apt_updated=1; fi
