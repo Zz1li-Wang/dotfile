@@ -1,0 +1,6 @@
+.DS_Store
+lua/.DS_Store
+.luarc.json
+local_plugins/
+.nvimlog
+CLAUDE.md

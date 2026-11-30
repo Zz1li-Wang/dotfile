@@ -1,11 +1,2 @@
-
-zsh/.zsh_history
-
-tmux/plugins/*
-
-nvim/
-emacs/*
-!emacs/init.el
-!emacs/lisp/
-fcitx5/conf/cached_layouts
-jj/repos/
+.DS_Store
+*.zwc

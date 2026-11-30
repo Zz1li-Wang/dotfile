@@ -1,0 +1,7 @@
+#!/bin/sh
+# Preserve all existing local identity/settings; append the shared include once.
+contents=$(cat)
+printf '%s\n' "$contents"
+if ! printf '%s\n' "$contents" | grep -Fq '~/.config/git/dotfiles.inc'; then
+    printf '\n[include]\n\tpath = ~/.config/git/dotfiles.inc\n'
+fi

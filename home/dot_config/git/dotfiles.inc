@@ -1,9 +1,3 @@
-
-
-[user]
-	name = ZiLi
-	email = 7ohsaka1@gmail.com
-
 [core]
     editor = nvim
     pager = delta
@@ -61,7 +55,3 @@
     hunk-header-file-style = red
     hunk-header-line-number-style = "#067a00"
     hunk-header-style = file line-number syntax
-
-
-[safe]
-	directory = *
