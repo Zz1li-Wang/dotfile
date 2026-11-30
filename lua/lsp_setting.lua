@@ -93,7 +93,7 @@ local lsp_on_attach = function(_, bufnr)
 
 	-- Create a command `:Format` local to the LSP buffer
 	nmap("<leader>M", function()
-		require("conform").format({ async = true, lsp_fallback = true })
+		require("conform").format({ async = true, lsp_format = "fallback" })
 	end, "Format current buffer")
 
 	-- lsp diagnostics

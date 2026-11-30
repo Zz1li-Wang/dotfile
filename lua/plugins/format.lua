@@ -13,7 +13,7 @@ return {
 			require("conform").setup({
 				formatters_by_ft = {
 					lua             = { "stylua" },
-					python          = { "ruff" },
+					python          = { "ruff_format" },
 					css             = { "biome" },
 					javascript      = { "biome" },
 					javascriptreact = { "biome" },

@@ -2,7 +2,6 @@ local custom = require("custom")
 
 local LspSetting = require("lsp_setting")
 
-local on_attach = LspSetting.lsp_on_attach
 return {
 	{
 		"neovim/nvim-lspconfig",
@@ -11,15 +10,6 @@ return {
 			{ "folke/neoconf.nvim", cmd = "Neoconf", config = false, dependencies = { "nvim-lspconfig" } },
 			"williamboman/mason.nvim",
 			"williamboman/mason-lspconfig.nvim",
-		},
-		opts = {
-			capabilities = {
-				workspace = {
-					didChangeWatchedFiles = {
-						dynamicRegistration = true,
-					},
-				},
-			},
 		},
 		config = function()
 			-- vim.diagnostic.config({
@@ -51,13 +41,13 @@ return {
 				},
 			})
 
-			require("mason-lspconfig").setup({
-				ensure_installed = require("preflight").filter_lsp_servers(LspSetting.ensure_installed_list),
-			})
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 			vim.lsp.config("*", {
 				capabilities = capabilities,
-				on_attach = on_attach,
+			})
+			require("mason-lspconfig").setup({
+				ensure_installed = require("preflight").filter_lsp_servers(LspSetting.ensure_installed_list),
+				automatic_enable = { exclude = { "rust_analyzer" } },
 			})
 			if vim.uv.os_uname().sysname == "Darwin" and vim.fn.executable("/usr/bin/clangd") == 1 then
 				vim.lsp.config("clangd", { cmd = { "/usr/bin/clangd" } })

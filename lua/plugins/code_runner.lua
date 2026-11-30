@@ -47,10 +47,9 @@ return {
 		{ "<leader>rh", run_history, desc = "Run History (fzf)" },
 	},
 	opts = {
-		strategy = "toggleterm",
+		output = { use_terminal = true },
 		task_list = {
 			direction = "bottom",
 		},
-		default_template_prompt = "never",
 	},
 }

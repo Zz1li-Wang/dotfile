@@ -59,13 +59,11 @@ map("n", "<M-p>", function()
 end, { noremap = true, silent = true, desc = "Prev quickfix/loclist" })
 
 -- set quickfix next/prev
-map("n", "[q", ":prev<CR>", opt)
+map("n", "[q", ":cprev<CR>", opt)
 map("n", "]q", ":cnext<CR>", opt)
 
 map("x", "<leader>p", [["_dP]])
 map({ "n", "v" }, "<leader>d", '"_d')
--- telescope
--- see plugins/telescope.lua
 -- map('n', '<leader>ff', ':Telescope find_files<CR>', opt)
 -- map('n', '<leader>fg', ':Telescope live_grep<CR>', opt) map('n', '<leader>fb', ':Telescope buffers<CR>', opt)
 -- map('n', '<leader>fh', ':Telescope help_tags<CR>', opt)

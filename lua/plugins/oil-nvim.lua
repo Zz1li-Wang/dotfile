@@ -65,7 +65,6 @@ return {
 		},
 		config = function(_, opts)
 			require("oil").setup(opts)
-			vim.keymap.set("n", "<leader>e", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 		end
 	}
 }

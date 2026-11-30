@@ -69,20 +69,12 @@ return {
 				desc = "Toggle test output panel"
 			},
 
-			{
-				"<leader>td",
-				function()
-					require("neotest").run.run({ strategy = "dap" })
-				end,
-				desc = "Run nearest test"
-			},
 		},
 		config = function ()
 			local neotest = require("neotest")
 			neotest.setup({
 				adapters = {
 					require("neotest-python")({
-						dap = { justMyCode = false },
 						runner = "pytest",
 						args = { "--log-level", "DEBUG" , "-vv", "-s"},
 					}),

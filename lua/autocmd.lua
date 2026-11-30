@@ -17,10 +17,10 @@ vim.filetype.add({
 -- })
 --
 -- highlight on yank
-local setting = require "settings"
-local option = setting.option
+local group = vim.api.nvim_create_augroup("DotfilesCore", { clear = true })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
+	group = group,
 	callback = function()
 		vim.hl.on_yank()
 	end,
@@ -28,12 +28,14 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
+	group = group,
 	callback = function()
 		vim.cmd([[Trouble qflist open]])
 	end,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
+	group = group,
 	pattern = "*",
 	callback = function(args)
 		local bufnr = args.buf
@@ -52,6 +54,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- https://github.com/neovim/neovim/issues/28692
 vim.api.nvim_create_autocmd("FileType", {
+	group = group,
 	desc = 'Enable treesitter-based features for supported filetypes',
 	callback = function(args)
 		local bufnr = args.buf
@@ -73,8 +76,9 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
+	group = group,
 	desc = 'Enable foldcolumn for normal files',
-	pattern = 'buftype',
+	pattern = '*',
 	callback = function()
 		if vim.bo.buftype == '' then
 			vim.wo.foldcolumn = '1'

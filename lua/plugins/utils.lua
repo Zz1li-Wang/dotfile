@@ -1,12 +1,5 @@
 return {
-	-- cmp pairs (replaced by saghen/blink.pairs below)
-	-- {
-	-- 	"windwp/nvim-autopairs",
-	-- 	event = "InsertEnter",
-	-- 	-- dependencies = { "hrsh7th/nvim-cmp" },
-	-- 	opts = {}, -- this is equalent to setup({}) function
-	-- 	config = true,
-	-- },
+
 	{
 		"saghen/blink.pairs",
 		version = "*",
@@ -61,7 +54,6 @@ return {
 		-- event = "VimEnter",
 		init = function()
 			vim.o.timeout = true
-			vim.o.timeoutlen = 1000
 		end,
 		opts = {
 			-- your configuration comes here
@@ -210,37 +202,4 @@ return {
 		event = "ModeChanged *:[vV\22]", -- optionally, lazy load on entering visual mode
 		opts = {},
 	}
-	-- {
-	--     "nosduco/remote-sshfs.nvim",
-	--     dependencies = "nvim-telescope/telescope.nvim",
-	--     cmd = { "RemoteSSHFSConnect" },
-	--     opts = {},
-	-- },
-
-
-	-- install without yarn or npm
-	-- web markdown preview.
-	-- {
-	-- 	"iamcco/markdown-preview.nvim",
-	-- 	cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-	-- 	ft = { "markdown" },
-	-- 	build = function() vim.fn["mkdp#util#install"]() end,
-	-- 	keys = {
-	-- 		{
-	-- 			"<leader>mp",
-	-- 			ft = "markdown",
-	-- 			"<cmd>MarkdownPreviewToggle<cr>",
-	-- 			desc = "Markdown Preview",
-	-- 		},
-	-- 	},
-	-- }
-
-	-- nvim 0.10 is support this plugin.
-	-- {
-	--     'numToStr/Comment.nvim',
-	--     opts = {
-	--         -- add any options here
-	--     },
-	--     lazy = false,
-	-- }
 }

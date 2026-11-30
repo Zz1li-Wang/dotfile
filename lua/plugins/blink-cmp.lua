@@ -6,16 +6,7 @@ return {
 		-- optional: provides snippets for the snippet source
 		dependencies = {
 			'rafamadriz/friendly-snippets',
-			-- {
-			-- 	'L3MON4D3/LuaSnip',
-			-- 	dependencies = { "rafamadriz/friendly-snippets" },
-			-- 	version = 'v2.*',
-			-- 	build = "make install_jsregexp",
-			-- 	config = function()
-			-- 		require("luasnip.loaders.from_vscode").lazy_load()
-			-- 		require("luasnip.loaders.from_vscode").lazy_load({ paths = { "~/.config/nvim/snippets" } })
-			-- 	end
-			-- }
+
 		},
 
 		-- use a release tag to download pre-built binaries
@@ -39,7 +30,8 @@ return {
 			keymap = {
 				preset = 'enter',
 
-				['<C-s>'] = { function(cmp) cmp.show({ providers = { 'snippets' } }) end },
+				['<C-s>'] = { function(cmp) cmp.show({ providers = {
+					dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" }, 'snippets' } }) end },
 				['<C-Enter>'] = { 'show', 'show_documentation', 'hide_documentation' },
 			},
 			signature = { enabled = true },
@@ -107,7 +99,9 @@ return {
 			-- elsewhere in your config, without redefining it, due to `opts_extend`
 			sources = {
 				default = { 'lsp', 'buffer', 'snippets', 'path' },
+				per_filetype = { sql = { 'snippets', 'dadbod', 'buffer', 'lsp' }, mysql = { 'dadbod', 'buffer' }, plsql = { 'dadbod', 'buffer' } },
 				providers = {
+					dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink" },
 					cmdline = {
 						min_keyword_length = function(ctx)
 							-- when typing a command, only show when the keyword is 3 characters or longer

@@ -123,8 +123,8 @@ global.mapleader = " "
 global.maplocalleader = " "
 
 -- vimgrep
-global.grepprg = "rg --vimgrep --smart-case"
-global.grepformat = "%f:%l:%c:%m"
+option.grepprg = "rg --vimgrep --smart-case"
+option.grepformat = "%f:%l:%c:%m"
 -- 将 grep 替换为静默模式
 vim.api.nvim_command('cnoreabbrev <expr> grep (getcmdtype() == ":" && getcmdline() =~# "^grep") ? "silent grep" : "grep"')
 
