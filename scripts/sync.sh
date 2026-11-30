@@ -7,7 +7,7 @@ while IFS=$'\t' read -r kind name url commit; do
         zsh) dir="$DATA/dotfile/plugins/$name";;
         tmux) dir="$HOME/.config/tmux/plugins/$name";;
     esac
-    restore_git "$dir" "$url" "$commit"
+    restore_git "$dir" "$url" "$commit" </dev/null
 done < "$ROOT/manifests/plugins.lock"
 lazy_commit=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["lazy.nvim"]["commit"])' "$ROOT/home/dot_config/nvim/lazy-lock.json")
 restore_git "$DATA/nvim/lazy/lazy.nvim" https://github.com/folke/lazy.nvim.git "$lazy_commit"

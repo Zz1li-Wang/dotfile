@@ -44,13 +44,13 @@ while IFS=$'\t' read -r name cmd profile brew_pkg apt_pkg minimum required relea
     check_tool "$cmd" "$minimum" && continue
     pkg=$brew_pkg
     [ "$MANAGER" = brew ] || pkg=$apt_pkg
-    if ! install_pkg "$pkg" && ! { [ "$MANAGER" = apt-get ] && install_release "$name" "$release"; }; then
+    if ! install_pkg "$pkg" </dev/null && ! { [ "$MANAGER" = apt-get ] && install_release "$name" "$release" </dev/null; }; then
         [ "$required" = no ] && { echo "Optional: $name unavailable"; continue; }
         echo "Failed to install $name" >&2; exit 1
     fi
     if [ "$MANAGER" = apt-get ]; then
         case "$name" in fd) command -v fd >/dev/null || ln -s "$(command -v fdfind)" "$HOME/.local/bin/fd";; bat) command -v bat >/dev/null || ln -s "$(command -v batcat)" "$HOME/.local/bin/bat";; esac
     fi
-    if ! check_tool "$cmd" "$minimum" && [ "$MANAGER" = apt-get ]; then install_release "$name" "$release" || true; fi
+    if ! check_tool "$cmd" "$minimum" && [ "$MANAGER" = apt-get ]; then install_release "$name" "$release" </dev/null || true; fi
     check_tool "$cmd" "$minimum" || { [ "$required" = no ] || { echo "$name >= $minimum not satisfied" >&2; exit 1; }; }
 done < "$ROOT/manifests/tools.tsv"
