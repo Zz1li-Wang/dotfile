@@ -28,6 +28,10 @@ version_at_least() {
 }
 check_tool() {
     local cmd=$1 min=$2 version
+    if [ "$cmd" = python3:venv ]; then
+        python3 -c "import venv, ensurepip" >/dev/null 2>&1
+        return $?
+    fi
     if [ "$cmd" = font:JetBrainsMono ]; then
         for directory in "$HOME/Library/Fonts" "$HOME/.local/share/fonts" /Library/Fonts /usr/share/fonts; do
             [ -d "$directory" ] || continue

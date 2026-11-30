@@ -2,14 +2,17 @@
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 command -v "$MANAGER" >/dev/null || { echo "Install $MANAGER first" >&2; exit 1; }
 apt_updated=0
+apt_run() {
+    if [ "$(id -u)" -eq 0 ]; then DEBIAN_FRONTEND=noninteractive apt-get "$@"; else sudo env DEBIAN_FRONTEND=noninteractive apt-get "$@"; fi
+}
 install_pkg() {
     local pkg=$1
     [ "$pkg" != '-' ] || return 1
     if [ "$MANAGER" = brew ]; then
         if [[ "$pkg" == --cask:* ]]; then brew install --cask "${pkg#--cask:}"; else brew install "$pkg"; fi
     else
-        if [ "$apt_updated" = 0 ]; then sudo apt-get update || return 1; apt_updated=1; fi
-        sudo apt-get install -y "$pkg"
+        if [ "$apt_updated" = 0 ]; then apt_run update || return 1; apt_updated=1; fi
+        apt_run install -y "$pkg"
     fi
 }
 # Official releases for packages unavailable or too old in Ubuntu.
