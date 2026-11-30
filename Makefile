@@ -5,7 +5,7 @@ install:
 apply:
 	bash scripts/apply.sh
 diff:
-	bash -c 'source scripts/common.sh; cm diff'
+	bash scripts/diff.sh
 sync: apply
 	bash scripts/sync.sh
 doctor:

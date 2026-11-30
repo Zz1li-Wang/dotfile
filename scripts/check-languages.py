@@ -7,7 +7,12 @@ failed = False
 for name, version in spec["mason"].items():
     path = data / "mason/packages" / name / "mason-receipt.json"
     try:
-        actual = json.loads(path.read_text())["source"]["id"].rsplit("@", 1)[1]
+        receipt = json.loads(path.read_text())
+        actual = receipt["source"]["id"].rsplit("@", 1)[1]
+        for executable in receipt.get("links", {}).get("bin", {}):
+            if not os.access(data / "mason/bin" / executable, os.X_OK):
+                failed = True
+                print("Missing Mason executable:", executable)
     except (OSError, ValueError, KeyError, IndexError):
         actual = None
     if actual != version:

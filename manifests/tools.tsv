@@ -4,7 +4,7 @@ curl	curl	minimal	curl	curl	-	yes	-
 tar	tar	minimal	-	tar	-	yes	-
 unzip	unzip	minimal	-	unzip	-	yes	-
 python3	python3	minimal	python	python3	3.9	yes	-
-chezmoi	chezmoi	minimal	chezmoi	chezmoi	2.40	yes	2.52.4
+chezmoi	chezmoi	minimal	chezmoi	chezmoi	2.40	yes	2.74.2
 zsh	zsh	minimal	zsh	zsh	5.8	yes	-
 tmux	tmux	minimal	tmux	tmux	3.3	yes	-
 nvim	nvim	minimal	neovim	neovim	0.12.0	yes	0.12.6

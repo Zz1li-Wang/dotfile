@@ -1,17 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
-restore_git() {
-    local dir=$1 url=$2 commit=$3
-    if [ ! -d "$dir/.git" ] && [ ! -f "$dir/.git" ]; then
-        [ ! -e "$dir" ] || { echo "Not a Git checkout: $dir" >&2; return 1; }
-        mkdir -p "$(dirname "$dir")"
-        git clone "$url" "$dir"
-    fi
-    [ -z "$(git -C "$dir" status --porcelain)" ] || { echo "Local changes: $dir" >&2; return 1; }
-    [ "$(git -C "$dir" rev-parse HEAD)" != "$commit" ] || return 0
-    git -C "$dir" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$dir" fetch origin "$commit"
-    git -C "$dir" checkout --detach "$commit"
-}
+
 while IFS=$'\t' read -r kind name url commit; do
     [[ "$kind" != \#* && -n "$kind" ]] || continue
     case "$kind" in
@@ -29,6 +18,9 @@ trap 'cp "$saved" "$lock"; rm -f "$saved"' EXIT
 DOTFILES_SYNC=1 nvim --headless '+Lazy! restore' +qa
 cp "$saved" "$lock"
 python3 "$ROOT/scripts/check-lock.py"
+# Prepare Blink's native fuzzy matcher during deployment only; Lua fallback
+# remains available on platforms where a prebuilt binary is not available.
+DOTFILES_SYNC=1 nvim --headless '+lua require("lazy").load({plugins={"blink_cmp"}}); vim.wait(60000, function() return require("blink.cmp.fuzzy").implementation_type == "rust" end, 100)' +qa
 if [ "$DOTFILES_PROFILE" != minimal ]; then
     DOTFILES_SYNC=1 nvim --headless "+lua local ok,err=pcall(require('config.languages').sync); if not ok then print(err); vim.cmd.cquit() end" +qa
 fi
