@@ -38,6 +38,9 @@ function M.sync()
             assert(vim.wait(600000, function() return done end) and not err, "Mason install failed: " .. name)
         end
     end
-    assert(require("nvim-treesitter").update(languages.parsers):wait(600000), "Parser restoration failed")
+    local ts = require("nvim-treesitter")
+    -- update() only updates existing parsers; a clean home first needs install().
+    assert(ts.install(languages.parsers):wait(600000), "Parser installation failed")
+    assert(ts.update(languages.parsers):wait(600000), "Parser restoration failed")
 end
 return M
