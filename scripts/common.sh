@@ -29,7 +29,10 @@ version_at_least() {
 check_tool() {
     local cmd=$1 min=$2 version
     if [ "$cmd" = font:JetBrainsMono ]; then
-        find "$HOME/Library/Fonts" "$HOME/.local/share/fonts" /Library/Fonts /usr/share/fonts -iname '*JetBrainsMono*NerdFont*' 2>/dev/null | grep -q . && return 0
+        for directory in "$HOME/Library/Fonts" "$HOME/.local/share/fonts" /Library/Fonts /usr/share/fonts; do
+            [ -d "$directory" ] || continue
+            [ -z "$(find "$directory" -iname '*JetBrainsMono*NerdFont*' -print -quit 2>/dev/null)" ] || return 0
+        done
         return 1
     fi
     command -v "$cmd" >/dev/null || return 1
