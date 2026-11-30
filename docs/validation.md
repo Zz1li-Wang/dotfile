@@ -27,7 +27,7 @@
 | macOS / Ubuntu GitHub Actions | 工作流已添加，未实际在 GitHub 运行 |
 | WSL 平台判断 | 模拟内核字符串和 WSL_DISTRO_NAME 通过 |
 | WSL 真实环境 | 未验证（本机 macOS 无 WSL）；Windows WezTerm 和剪贴板交互仍需实机 |
-| 旧 Git commit 回滚后插件恢复 | 本地实际 Git checkout 回滚、重试集成测试通过；整套旧版本环境复现待验证 |
+| 旧 Git commit 回滚后插件恢复 | 本地 Git fixture 测试通过；另将真实仓库配置及插件数据复制至隔离 HOME，在两个测试提交间切换，实际 make sync 将 Undotree 恢复到上一 commit 并再次恢复当前 commit，Doctor 通过 |
 
 本地严格验证：`DOTFILES_TEST_STRICT=1 make test` 退出 0，无必需检查跳过。当前正式部署配置由本仓库管理，原两仓库 Git 历史和原 tmux 工作区仍保留。
 
