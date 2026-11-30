@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 strict="${DOTFILES_TEST_STRICT:-0}"
+# Test servers must not inherit the caller's live tmux session or TPM path.
+unset TMUX TMUX_PANE TMUX_PLUGIN_MANAGER_PATH
 failed=0
 test_rustup="${RUSTUP_HOME:-$HOME/.rustup}"
 skip() { printf '[SKIP] %s\n' "$*"; [ "$strict" -eq 0 ]; }
@@ -16,6 +18,7 @@ printf '[OK] Platform detection fixtures (including WSL)\n'
 bash "$ROOT/tests/integration/backup.sh" "$ROOT"
 bash "$ROOT/tests/integration/git-config.sh" "$ROOT"
 bash "$ROOT/tests/integration/plugin-restore.sh" "$ROOT"
+bash "$ROOT/tests/integration/blink-marker.sh" "$ROOT"
 # Syntax-check without loading plugins or using the user's XDG data.
 DOTFILES_TEST_ROOT="$ROOT" nvim --headless -u NONE '+lua local ok,err=pcall(function() for _,p in ipairs(vim.fn.glob(vim.env.DOTFILES_TEST_ROOT.."/home/dot_config/nvim/**/*.lua",false,true)) do assert(loadfile(p),p) end end); if not ok then print(err); vim.cmd.cquit() end' +qa
 if command -v chezmoi >/dev/null; then bash "$ROOT/tests/integration/chezmoi.sh" "$ROOT"; else skip 'Chezmoi not installed; rendering/idempotence not verified'; fi

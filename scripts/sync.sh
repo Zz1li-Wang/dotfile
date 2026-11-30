@@ -23,9 +23,13 @@ for attempt in 1 2 3; do
 done
 cp "$saved" "$lock"
 python3 "$ROOT/scripts/check-lock.py"
-# Prepare Blink's native fuzzy matcher during deployment only; Lua fallback
-# remains available on platforms where a prebuilt binary is not available.
-DOTFILES_SYNC=1 nvim --headless '+lua require("lazy").load({plugins={"blink_cmp"}}); vim.wait(60000, function() return require("blink.cmp.fuzzy").implementation_type == "rust" end, 100)' +qa
+# Download only during explicit sync. Verify release checksum and normalize
+# the version marker so Blink can load the same binary with downloads disabled.
+if ! python3 "$ROOT/scripts/check-blink.py" --prepare; then
+    DOTFILES_SYNC=1 nvim --headless '+lua require("lazy").load({plugins={"blink_cmp"}}); if not vim.wait(60000, function() return require("blink.cmp.fuzzy").implementation_type == "rust" end, 100) then vim.cmd.cquit() end' +qa
+    python3 "$ROOT/scripts/check-blink.py" --prepare
+fi
+env -u DOTFILES_SYNC nvim --headless '+lua require("lazy").load({plugins={"blink_cmp"}}); if not vim.wait(5000, function() return require("blink.cmp.fuzzy").implementation_type == "rust" end, 100) then vim.cmd.cquit() end' +qa
 if [ "$DOTFILES_PROFILE" != minimal ]; then
     DOTFILES_SYNC=1 nvim --headless "+lua local ok,err=pcall(require('config.languages').sync); if not ok then print(err); vim.cmd.cquit() end" +qa
 fi

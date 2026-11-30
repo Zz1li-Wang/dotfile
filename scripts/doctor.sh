@@ -31,6 +31,7 @@ while IFS=$'\t' read -r kind name url commit; do
 done < "$ROOT/manifests/plugins.lock"
 check yes 'Neovim core options, mappings and Lua syntax' nvim --headless -u NONE -i NONE -l "$ROOT/scripts/check-nvim-config.lua"
 check yes 'Neovim plugin revisions' python3 "$ROOT/scripts/check-lock.py"
+check yes 'Blink native matcher' python3 "$ROOT/scripts/check-blink.py"
 if [ "$DOTFILES_PROFILE" != minimal ]; then
     check yes 'Mason versions and Treesitter parsers' python3 "$ROOT/scripts/check-languages.py"
     check yes 'Treesitter parser revisions' nvim --headless -u NONE -i NONE -l "$ROOT/scripts/check-parsers.lua"
