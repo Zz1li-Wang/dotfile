@@ -186,7 +186,7 @@
 
 ## Oil.nvim 文件管理器
 
-> 配置：`nvim/lua/plugins/oil-nvim.lua`（fork：`zhu-jiyuan/oil.nvim`）。已替代 netrw，默认显示隐藏文件、删除走回收站、用自定义键位（关闭了默认键位）。
+> 配置：`nvim/lua/plugins/files/oil-nvim.lua`（fork：`zhu-jiyuan/oil.nvim`）。已替代 netrw，默认显示隐藏文件、删除走回收站、用自定义键位（关闭了默认键位）。
 
 ### 打开
 
@@ -221,7 +221,7 @@
 
 ## Yazi.nvim
 
-> 配置：`nvim/lua/plugins/yazi.lua`。Yazi 内按 `F1` 看帮助。
+> 配置：`nvim/lua/plugins/files/yazi.lua`。Yazi 内按 `F1` 看帮助。
 
 | 按键 | 功能 |
 |------|------|
@@ -233,7 +233,7 @@
 
 ## fzf-lua
 
-> 配置：`nvim/lua/plugins/fzf-lua.lua`。grep 启用 `rg_glob`，与 Trouble 集成（`alt-t` 把结果送入 Trouble）。
+> 配置：`nvim/lua/plugins/navigation/fzf-lua.lua`。grep 启用 `rg_glob`，与 Trouble 集成（`alt-t` 把结果送入 Trouble）。
 
 ### 文件 / 文本搜索
 
@@ -271,7 +271,7 @@
 | `<leader>fz` | Zoxide 项目切换（选中后 `tcd` 并用 Oil 打开；`Ctrl-t` 在新标签页打开） |
 | `<leader>fh` | 帮助标签（help_tags） |
 
-> fzf 二进制：使用 `~/.local/bin/fzf`（v0.73.1）。系统旧版 Debian fzf 0.44.1 已移除——它过旧，会导致 fzf-lua 浮窗因不支持 `--highlight-line` 等参数而打不开。
+> fzf 二进制：由 tools.tsv 声明最低版本（0.74.3），Ubuntu 软件源过旧时部署固定官方发布版本。
 
 ---
 
@@ -290,7 +290,7 @@
 
 ## Vim ↔ tmux 统一导航
 
-> 配置：`nvim/lua/plugins/utils.lua`（`christoomey/vim-tmux-navigator`）。
+> 配置：`nvim/lua/plugins/editor/utils.lua`（`christoomey/vim-tmux-navigator`）。
 
 | 按键 | 功能 |
 |------|------|

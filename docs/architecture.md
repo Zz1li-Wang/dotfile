@@ -39,3 +39,7 @@ Chezmoi 使用独立的 `~/.config/dotfiles/chezmoi.toml`，不覆盖本机已�
 ## 更新
 
 执行 `make update`，查看 Git diff，运行 Doctor 和自动化测试后提交锁文件。Mason 工具版本和固定官方发布版本需要显式编辑清单然后 sync；不是系统镜像级复现。
+
+## 参考上游资料
+
+Chezmoi 源目录布局依据 [Source root 规则](https://www.chezmoi.io/reference/special-files/chezmoiroot/)；官方 Linux 发布产物的文件命名已对照 [Chezmoi](https://github.com/twpayne/chezmoi/releases/expanded_assets/v2.74.2)、[Neovim](https://github.com/neovim/neovim/releases/expanded_assets/v0.12.6)、[Tree-sitter](https://github.com/tree-sitter/tree-sitter/releases/expanded_assets/v0.27.2)、[Lazygit](https://github.com/jesseduffield/lazygit/releases/expanded_assets/v0.66.3)、[Yazi](https://github.com/sxyazi/yazi/releases/expanded_assets/v26.9.1) 和 [StyLua](https://github.com/JohnnyMorganz/StyLua/releases/expanded_assets/v2.6.0)。产物实际下载、解包和执行需要在联网测试环境继续验证。

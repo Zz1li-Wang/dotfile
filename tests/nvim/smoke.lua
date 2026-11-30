@@ -16,6 +16,7 @@ local ok, err = xpcall(function()
         assert(not plugins["copilot.lua"] or not plugins["copilot.lua"]._.loaded)
     else
         assert(plugins["nvim-lspconfig"]._.loaded)
+        assert(not vim.lsp.is_enabled("rust_analyzer"), "native LSP must not start rust_analyzer")
         assert(require("conform").list_formatters_for_buffer()[1] == "stylua")
         if vim.fn.executable("stylua") == 1 then
             vim.api.nvim_buf_set_lines(0, 0, -1, false, { "local x={a=1,b=2}" })
@@ -23,14 +24,21 @@ local ok, err = xpcall(function()
             assert(vim.api.nvim_buf_get_lines(0, 0, 1, false)[1]:find("a = 1", 1, true))
         end
     end
-    vim.cmd.enew({ bang = true })
-    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<leader>u", true, true, true), "mx", false)
-    assert(plugins.undotree._.loaded, "Undotree first keypress did not load plugin")
     local seen = {}
-    for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })) do
         assert(not seen[client.name], "Duplicate LSP " .. client.name)
         seen[client.name] = true
     end
+    vim.cmd.enew({ bang = true })
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, {"first", "second"})
+    local bufnr = vim.api.nvim_get_current_buf()
+    vim.fn.setqflist({{bufnr=bufnr, lnum=1, text="first"}, {bufnr=bufnr, lnum=2, text="second"}})
+    vim.cmd.cfirst()
+    vim.cmd.cnext()
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("[q", true, true, true), "mx", false)
+    assert(vim.fn.getqflist({idx=0}).idx == 1, "Quickfix [q does not jump backwards")
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<leader>u", true, true, true), "mx", false)
+    assert(plugins.undotree._.loaded, "Undotree first keypress did not load plugin")
     assert(vim.v.errmsg == "", vim.v.errmsg)
 end, debug.traceback)
 if not ok then

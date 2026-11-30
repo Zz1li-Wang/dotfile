@@ -26,6 +26,4 @@ jobs:
           make doctor
           make apply
           make diff
-          if [ "${{ matrix.profile }}" = development ]; then
-            DOTFILES_TEST_STRICT=1 make test
-          fi
+          DOTFILES_TEST_STRICT=1 DOTFILES_TEST_PROFILE=${{ matrix.profile }} make test
