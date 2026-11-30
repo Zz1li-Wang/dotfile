@@ -12,4 +12,3 @@ alias glog='git log --oneline --decorate --graph'
 (( $+commands[lazygit] )) && alias lg='lazygit'
 (( $+commands[nvim] )) && alias ng='nvim +Neogit'
 (( $+commands[tmux-sessionizer] )) && alias ts='tmux-sessionizer'
-
