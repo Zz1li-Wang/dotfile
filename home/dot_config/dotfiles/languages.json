@@ -1,0 +1,164 @@
+{
+  "lsp": {
+    "lua_ls": "lua-language-server",
+    "zuban": "zuban",
+    "zls": "zls",
+    "ruff": "ruff",
+    "gopls": "gopls",
+    "clangd": null,
+    "ts_ls": "typescript-language-server",
+    "rust_analyzer": "rust-analyzer",
+    "eslint": "eslint-lsp",
+    "cssls": "css-lsp",
+    "html": "html-lsp",
+    "postgres_lsp": "postgres-language-server",
+    "yamlls": "yaml-language-server",
+    "jsonls": "json-lsp",
+    "protols": "protols",
+    "tailwindcss": "tailwindcss-language-server",
+    "helm_ls": "helm-ls"
+  },
+  "mason": {
+    "biome": "2.6.7",
+    "css-lsp": "4.10.0",
+    "eslint-lsp": "4.10.0",
+    "gopls": "v0.24.0",
+    "helm-ls": "v0.5.4",
+    "html-lsp": "4.10.0",
+    "json-lsp": "4.10.0",
+    "lua-language-server": "3.19.2",
+    "postgres-language-server": "0.28.2",
+    "prettier": "3.10.1",
+    "protols": "0.14.1",
+    "ruff": "0.17.5",
+    "rust-analyzer": "2026-11-16",
+    "tailwindcss-language-server": "0.16.0",
+    "typescript-language-server": "6.1.0",
+    "yaml-language-server": "2.0.0",
+    "zls": "0.17.0",
+    "zuban": "0.10.2"
+  },
+  "parsers": [
+    "bash",
+    "c",
+    "comment",
+    "cpp",
+    "css",
+    "diff",
+    "dockerfile",
+    "elixir",
+    "git_config",
+    "gitcommit",
+    "gitignore",
+    "go",
+    "groovy",
+    "hcl",
+    "helm",
+    "html",
+    "http",
+    "java",
+    "javascript",
+    "json",
+    "lua",
+    "make",
+    "markdown",
+    "markdown_inline",
+    "nginx",
+    "python",
+    "regex",
+    "rst",
+    "rust",
+    "scss",
+    "sql",
+    "ssh_config",
+    "terraform",
+    "toml",
+    "tsx",
+    "typescript",
+    "typst",
+    "vim",
+    "vimdoc",
+    "yaml",
+    "zsh"
+  ],
+  "formatters": {
+    "lua": [
+      "stylua"
+    ],
+    "python": [
+      "ruff_format"
+    ],
+    "css": [
+      "biome"
+    ],
+    "javascript": [
+      "biome"
+    ],
+    "javascriptreact": [
+      "biome"
+    ],
+    "typescript": [
+      "biome"
+    ],
+    "typescriptreact": [
+      "biome"
+    ],
+    "json": [
+      "biome"
+    ],
+    "jsonc": [
+      "biome"
+    ],
+    "html": [
+      "prettier"
+    ]
+  },
+  "runtime": {
+    "lua": "lua",
+    "python": "uv",
+    "go": "go",
+    "typescript": "bun",
+    "javascript": "bun",
+    "typescriptreact": "bun",
+    "javascriptreact": "bun",
+    "rust": "cargo"
+  },
+  "runner": {
+    "lua": [
+      "lua"
+    ],
+    "python": [
+      "uv",
+      "run"
+    ],
+    "go": [
+      "go",
+      "run"
+    ],
+    "typescript": [
+      "bun",
+      "run"
+    ],
+    "javascript": [
+      "bun",
+      "run"
+    ],
+    "typescriptreact": [
+      "bun",
+      "run"
+    ],
+    "javascriptreact": [
+      "bun",
+      "run"
+    ],
+    "rust": [
+      "cargo",
+      "run"
+    ]
+  },
+  "test": {
+    "python": "neotest-python",
+    "lua": "neotest-plenary",
+    "rust": "rustaceanvim.neotest"
+  }
+}

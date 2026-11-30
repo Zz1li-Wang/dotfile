@@ -1,0 +1,15 @@
+# kind	name	repository	commit
+zsh	fast-syntax-highlighting	https://github.com/zdharma-continuum/fast-syntax-highlighting.git	4672ad5dd9ad68a7effc1476d65afb7c584ce2b3
+zsh	fzf-tab	https://github.com/Aloxaf/fzf-tab.git	24105b15714bfec37989ed5c5b6e60f572253019
+zsh	powerlevel10k	https://github.com/romkatv/powerlevel10k.git	64df59615df306c7a8bb37d0a5a1ebc46337dfb1
+zsh	zsh-autosuggestions	https://github.com/zsh-users/zsh-autosuggestions.git	85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
+zsh	zsh-completions	https://github.com/zsh-users/zsh-completions.git	989b23277ab33e8d5e82df6aed936e846db9d8b8
+zsh	zsh-history-substring-search	https://github.com/zsh-users/zsh-history-substring-search.git	a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a
+tmux	tmux-continuum	https://github.com/tmux-plugins/tmux-continuum	0698e8f4b17d6454c71bf5212895ec055c578da0
+tmux	tmux-net-speed	https://github.com/zhu-jiyuan/tmux-net-speed	2e94ad2397441e03d5f9d0a4e91094447f66d2f8
+tmux	tmux-plugin-sysstat	https://github.com/samoshkin/tmux-plugin-sysstat	29e150f403151f2341f3abcb2b2487a5f011dd23
+tmux	tmux-prefix-highlight	https://github.com/tmux-plugins/tmux-prefix-highlight	06cbb4ecd3a0a918ce355c70dc56d79debd455c7
+tmux	tmux-resurrect	https://github.com/tmux-plugins/tmux-resurrect	cff343cf9e81983d3da0c8562b01616f12e8d548
+tmux	tmux-sensible	https://github.com/tmux-plugins/tmux-sensible	25cb91f42d020f675bb0a2ce3fbd3a5d96119efa
+tmux	tmux-yank	https://github.com/tmux-plugins/tmux-yank	acfd36e4fcba99f8310a7dfb432111c242fe7392
+tmux	tpm	https://github.com/tmux-plugins/tpm.git	99469c4a9b1ccf77fade25842dc7bafbc8ce9946
