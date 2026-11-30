@@ -46,6 +46,13 @@ install_release() (
         delta) curl --retry 3 --retry-delay 2 --retry-all-errors -fsSL "https://github.com/dandavison/delta/releases/download/${version}/delta-${version}-${rustarch}-unknown-linux-gnu.tar.gz" -o "$tmp/archive" && tar -xzf "$tmp/archive" -C "$tmp" && install -m755 "$tmp/delta-${version}-${rustarch}-unknown-linux-gnu/delta" "$HOME/.local/bin/delta";;
         lazygit) curl --retry 3 --retry-delay 2 --retry-all-errors -fsSL "https://github.com/jesseduffield/lazygit/releases/download/v${version}/lazygit_${version}_linux_${narch}.tar.gz" -o "$tmp/archive" && tar -xzf "$tmp/archive" -C "$tmp" && install -m755 "$tmp/lazygit" "$HOME/.local/bin/lazygit";;
         yazi) curl --retry 3 --retry-delay 2 --retry-all-errors -fsSL "https://github.com/sxyazi/yazi/releases/download/v${version}/yazi-${rustarch}-unknown-linux-gnu.zip" -o "$tmp/archive" && unzip -q "$tmp/archive" -d "$tmp" && install -m755 "$tmp/yazi-${rustarch}-unknown-linux-gnu/yazi" "$HOME/.local/bin/yazi" && { [ ! -f "$tmp/yazi-${rustarch}-unknown-linux-gnu/ya" ] || install -m755 "$tmp/yazi-${rustarch}-unknown-linux-gnu/ya" "$HOME/.local/bin/ya"; };;
+        cargo)
+            curl --retry 3 --retry-delay 2 --retry-all-errors -fsSL "https://static.rust-lang.org/rustup/dist/${rustarch}-unknown-linux-gnu/rustup-init" -o "$tmp/rustup-init" &&
+            chmod +x "$tmp/rustup-init" &&
+            RUSTUP_INIT_SKIP_PATH_CHECK=yes "$tmp/rustup-init" -y --profile minimal --default-toolchain "$version" --no-modify-path || return 1
+            for bin in cargo rustc rustup; do
+                if [ ! -e "$HOME/.local/bin/$bin" ]; then ln -s "${CARGO_HOME:-$HOME/.cargo}/bin/$bin" "$HOME/.local/bin/$bin"; fi
+            done;;
         nerd-font) curl --retry 3 --retry-delay 2 --retry-all-errors -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/download/v${version}/JetBrainsMono.zip" -o "$tmp/archive" && mkdir -p "$DATA/fonts/JetBrainsMono" && unzip -oq "$tmp/archive" -d "$DATA/fonts/JetBrainsMono" && { command -v fc-cache >/dev/null && fc-cache -f || true; };;
         stylua) curl --retry 3 --retry-delay 2 --retry-all-errors -fsSL "https://github.com/JohnnyMorganz/StyLua/releases/download/v${version}/stylua-linux-${rustarch}.zip" -o "$tmp/archive" && unzip -q "$tmp/archive" -d "$tmp" && install -m755 "$tmp/stylua" "$HOME/.local/bin/stylua";;
         *) return 1;;

@@ -46,7 +46,13 @@ check_tool() {
     else
         version=$("$cmd" --version 2>&1 | head -1 | sed -E 's/^[^0-9]*([0-9]+(\.[0-9]+)+).*/\1/' || true)
     fi
-    [[ "$version" =~ ^[0-9]+\.[0-9]+ ]] && version_at_least "$version" "$min"
+    [[ "$version" =~ ^[0-9]+\.[0-9]+ ]] && version_at_least "$version" "$min" || return 1
+    if [ "$cmd" = cargo ]; then
+        command -v rustc >/dev/null || return 1
+        version=$(rustc --version | awk '{print $2}')
+        version_at_least "$version" "$min" || return 1
+    fi
+    return 0
 }
 cm() { chezmoi --source "$ROOT" --destination "$HOME" --config "$CONFIG/chezmoi.toml" "$@"; }
 write_cm_config() {

@@ -31,6 +31,6 @@ clangd	clangd	development	llvm	clangd	-	yes	-
 uv	uv	development	uv	uv	-	no	-
 lua	lua	development	lua	lua5.4	-	no	-
 bun	bun	development	bun	-	-	no	-
-cargo	cargo	development	rust	cargo	-	no	-
+cargo	cargo	development	rust	cargo	1.94.0	yes	1.96.1
 xclip	xclip	development	-	xclip	-	no	-
 nerd-font	font:JetBrainsMono	desktop	--cask:font-jetbrains-mono-nerd-font	-	-	yes	3.4.0
