@@ -2,6 +2,7 @@
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 strict="${DOTFILES_TEST_STRICT:-0}"
 failed=0
+test_rustup="${RUSTUP_HOME:-$HOME/.rustup}"
 skip() { printf '[SKIP] %s\n' "$*"; [ "$strict" -eq 0 ]; }
 for f in "$ROOT/bootstrap" "$ROOT"/scripts/*.sh "$ROOT"/tests/integration/*.sh; do bash -n "$f"; done
 zsh -n "$ROOT/home/dot_zshrc"
@@ -19,7 +20,15 @@ bash "$ROOT/tests/integration/plugin-restore.sh" "$ROOT"
 DOTFILES_TEST_ROOT="$ROOT" nvim --headless -u NONE '+lua local ok,err=pcall(function() for _,p in ipairs(vim.fn.glob(vim.env.DOTFILES_TEST_ROOT.."/home/dot_config/nvim/**/*.lua",false,true)) do assert(loadfile(p),p) end end); if not ok then print(err); vim.cmd.cquit() end' +qa
 if command -v chezmoi >/dev/null; then bash "$ROOT/tests/integration/chezmoi.sh" "$ROOT"; else skip 'Chezmoi not installed; rendering/idempotence not verified'; fi
 testdir=$(mktemp -d)
-trap 'rm -rf "$testdir"' EXIT
+cleanup_testdir() {
+    local attempt
+    for attempt in 1 2 3; do
+        rm -rf "$testdir" 2>/dev/null && return 0
+        sleep 1
+    done
+    rm -rf "$testdir"
+}
+trap cleanup_testdir EXIT
 mkdir -p "$testdir/home" "$testdir/zsh-home/.config" "$testdir/zsh-data/dotfile"
 cp "$ROOT/home/dot_zshrc" "$testdir/zsh-home/.zshrc"
 cp -R "$ROOT/home/dot_config/zsh" "$testdir/zsh-home/.config/zsh"
@@ -44,6 +53,7 @@ if [ -d "$DATA/nvim/lazy/lazy.nvim" ]; then
         printf '[OK] Neovim %s smoke test\n' "$profile"
         if ! HOME="$testdir/home" DOTFILES_PROFILE="$profile" XDG_CONFIG_HOME="$testdir/config" XDG_DATA_HOME="$testdir/data" python3 "$ROOT/scripts/check-lock.py"; then failed=1; fi
         if [ "$profile" = development ]; then
+            HOME="$testdir/home" DOTFILES_PROFILE="$profile" XDG_CONFIG_HOME="$testdir/config" XDG_DATA_HOME="$testdir/data" XDG_STATE_HOME="$testdir/state" XDG_CACHE_HOME="$testdir/cache" RUSTUP_HOME="$test_rustup" CARGO_HOME="$testdir/cargo" DOTFILES_TEST_SCRIPT="$ROOT/tests/nvim/language-tools.lua" nvim --headless '+lua dofile(vim.env.DOTFILES_TEST_SCRIPT)' +qa!
             if ! HOME="$testdir/home" XDG_CONFIG_HOME="$testdir/config" XDG_DATA_HOME="$testdir/data" python3 "$ROOT/scripts/check-languages.py"; then failed=1; fi
             if ! HOME="$testdir/home" XDG_CONFIG_HOME="$testdir/config" XDG_DATA_HOME="$testdir/data" XDG_CACHE_HOME="$testdir/cache" XDG_STATE_HOME="$testdir/state" nvim --headless -u NONE -l "$ROOT/scripts/check-parsers.lua"; then
                 printf '[FAIL] Parser revision drift; run make sync on a network-enabled machine\n'

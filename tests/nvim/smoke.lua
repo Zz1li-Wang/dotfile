@@ -39,6 +39,8 @@ local ok, err = xpcall(function()
     assert(vim.fn.getqflist({idx=0}).idx == 1, "Quickfix [q does not jump backwards")
     vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<leader>u", true, true, true), "mx", false)
     assert(plugins.undotree._.loaded, "Undotree first keypress did not load plugin")
+    require("lazy").load({plugins={"fzf-lua"}})
+    assert(type(vim.g.fzf_lua_server) == "string" and #vim.g.fzf_lua_server > 0, "fzf-lua RPC unavailable")
     assert(vim.v.errmsg == "", vim.v.errmsg)
 end, debug.traceback)
 if not ok then
