@@ -56,15 +56,15 @@ check_tool() {
 }
 cm() { chezmoi --source "$ROOT" --destination "$HOME" --config "$CONFIG/chezmoi.toml" "$@"; }
 write_cm_config() {
-    python3 - "$1" "$CONFIG/chezmoi.toml" <<'PYCONFIG'
+    python3 - "$1" "$CONFIG/chezmoi.toml" "$ROOT" <<'PYCONFIG'
 import json, os, pathlib, re, sys
-target, previous = map(pathlib.Path, sys.argv[1:])
+target, previous, source = map(pathlib.Path, sys.argv[1:])
 distro = os.environ.get("DOTFILES_WSL_DISTRO")
 if distro is None and previous.exists():
     match = re.search(r'^wsl_distro\s*=\s*(.+)$', previous.read_text(), re.M)
     if match:
         distro = json.loads(match.group(1))
-target.write_text('[data]\nprofile = '+json.dumps(os.environ['DOTFILES_PROFILE'])+'\nwsl_distro = '+json.dumps(distro or 'Ubuntu')+'\n')
+target.write_text('sourceDir = '+json.dumps(str(source))+'\n[data]\nprofile = '+json.dumps(os.environ['DOTFILES_PROFILE'])+'\nwsl_distro = '+json.dumps(distro or 'Ubuntu')+'\n')
 PYCONFIG
 }
 # Atomically clone into a sibling directory; failed/interrupted clones never
